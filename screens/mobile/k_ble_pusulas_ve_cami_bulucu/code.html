@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android Mobil Kıble Pusulası ve Cami Bulucu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4AF37',
+        'on-primary': '#241A00',
+        'primary-container': '#E9C349',
+        'on-primary-container': '#241A00',
+        'gold-soft': '#FFE088',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#1A1B20',
+        'secondary-container': '#E2E2E2',
+        'on-secondary-container': '#1A1C1C',
+        'live': '#FF5449',
+        'on-live': '#400010',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0D0E12',
+        'on-background': '#FFFFFF',
+        'surface': '#0D0E12',
+        'surface-dim': '#08090C',
+        'surface-bright': '#2F303A',
+        'surface-container-lowest': '#08090C',
+        'surface-container-low': '#14151B',
+        'surface-container': '#1A1B22',
+        'surface-container-high': '#24252E',
+        'surface-container-highest': '#2F303A',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#363020',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '280ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&amp;family=Raleway:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes needleSway {
+      0%, 100% { transform: rotate(151deg); }
+      50% { transform: rotate(153deg); }
+    }
+    .qibla-needle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: needleSway 3.5s ease-in-out infinite;
+    }
+  </style>
+<link rel="stylesheet" href="../../../theme.css"/>
+<script src="../../../theme.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col bg-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-gutter-md pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-xs">
+      <div>
+        <h1 class="font-display text-display-lg-mobile text-secondary" data-design-text-token="display-lg-mobile">Kıble &amp; Camiler</h1>
+        <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">İSTANBUL, KADIKÖY • GPS</span>
+      </div>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">151.4° GD</span>
+    </header>
+
+    <main class="px-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Kıble Pusulası Kartı -->
+      <section aria-label="Kıble Pusulası" class="rounded-xl bg-surface-container border border-primary/60 p-gutter-md flex flex-col items-center gap-gutter-sm">
+        <div class="w-44 h-44 flex items-center justify-center">
+          <svg viewBox="0 0 220 220" class="w-full h-full" aria-hidden="true">
+            <circle cx="110" cy="110" r="102" fill="#14151B" stroke="#363020" stroke-width="2"></circle>
+            <circle cx="110" cy="110" r="84" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 6"></circle>
+            <text x="110" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-family="Raleway" font-weight="700">K</text>
+            <text x="198" y="115" text-anchor="middle" fill="#D0C5AF" font-size="12" font-family="Raleway">D</text>
+            <text x="110" y="206" text-anchor="middle" fill="#D0C5AF" font-size="12" font-family="Raleway">G</text>
+            <text x="22" y="115" text-anchor="middle" fill="#D0C5AF" font-size="12" font-family="Raleway">B</text>
+            <g class="qibla-needle" style="transform-box: fill-box; transform-origin: center;">
+              <polygon points="110,28 118,110 110,100 102,110" fill="#D4AF37"></polygon>
+              <polygon points="110,192 116,110 110,120 104,110" fill="#363020"></polygon>
+              <circle cx="110" cy="110" r="8" fill="#FFFFFF" stroke="#D4AF37" stroke-width="3"></circle>
+            </g>
+          </svg>
+        </div>
+
+        <div class="w-full flex items-center justify-between border-t border-outline-variant pt-gutter-sm">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kâbe Mesafesi: 2.398 km</span>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">KALİBRASYON İYİ</span>
+        </div>
+      </section>
+
+      <!-- Yakındaki Camiler Listesi -->
+      <section aria-label="Yakındaki Camiler" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">Yakındaki Camiler</h2>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">3 CAMİ</span>
+        </div>
+
+        <article class="rounded-lg bg-surface-container border border-primary/50 p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Osman Ağa Camii</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">280 m · 3 dk yürüme</p>
+          </div>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Tarif</span>
+          </button>
+        </article>
+
+        <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Söğütlüçeşme Camii</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">640 m · 8 dk yürüme</p>
+          </div>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Tarif</span>
+          </button>
+        </article>
+
+        <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Moda Camii</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">920 m · 11 dk yürüme</p>
+          </div>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Tarif</span>
+          </button>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Alt Navigasyon -->
+    <nav aria-label="Alt Menü" class="fixed bottom-0 inset-x-0 bg-surface-container-lowest border-t border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-around z-30">
+      <a href="#vitrin" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Vitrin</span>
+      </a>
+      <a href="#kible" class="flex flex-col items-center gap-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Kıble</span>
+      </a>
+      <a href="#kuran" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Kur&#39;an</span>
+      </a>
+      <a href="#ayarlar" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ayarlar</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

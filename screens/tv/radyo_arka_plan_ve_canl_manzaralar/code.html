@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android TV Radyo Arka Plan ve Canlı Manzaralar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4AF37',
+        'on-primary': '#241A00',
+        'primary-container': '#E9C349',
+        'on-primary-container': '#241A00',
+        'gold-soft': '#FFE088',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#1A1B20',
+        'secondary-container': '#E2E2E2',
+        'on-secondary-container': '#1A1C1C',
+        'live': '#FF5449',
+        'on-live': '#400010',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0D0E12',
+        'on-background': '#FFFFFF',
+        'surface': '#0D0E12',
+        'surface-dim': '#08090C',
+        'surface-bright': '#2F303A',
+        'surface-container-lowest': '#08090C',
+        'surface-container-low': '#14151B',
+        'surface-container': '#1A1B22',
+        'surface-container-high': '#24252E',
+        'surface-container-highest': '#2F303A',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#363020',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '280ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&amp;family=Raleway:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .ken-burns { animation: kenBurns 18s ease-in-out infinite; }
+    .eq-bar-1 { transform-origin: bottom; animation: eqPulse 0.9s ease-in-out infinite; }
+    .eq-bar-2 { transform-origin: bottom; animation: eqPulse 0.65s ease-in-out 0.2s infinite; }
+    .eq-bar-3 { transform-origin: bottom; animation: eqPulse 1.1s ease-in-out 0.1s infinite; }
+    .eq-bar-4 { transform-origin: bottom; animation: eqPulse 0.75s ease-in-out 0.35s infinite; }
+  :focus-visible, [data-focusable] { outline: none !important; box-shadow: 0 0 0 2px #D4AF37 !important; }
+</style>
+<link rel="stylesheet" href="../../../theme.css"/>
+<script src="../../../theme.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="relative min-h-[1024px] flex flex-col justify-between overflow-hidden bg-surface-dim" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Tam Ekran Canlı Ambiyans Görseli -->
+    <img id="tv-amb-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCj-HT-hAy6Cuap9Ob-ensDwFE6xaLZpGVzEGJiL4j-tI_-eSPSH0wyQQvdtbLjW3bFfEeMhtYCnnPfVcz7Pv3slF_a1CiVp8LrgItLiX76nX4uAH1a3QhGQzt-YnZgYbafcDXMm2xKd-iY2spQQGfIv0Bd9nI67X0b6mPA-jVHnnshQ0Bu6soJJKGjDMFpcw-02geFBdETZzlJxMfq9iAmT0-OOltA3XcL8bUd_M97zibM44gkhzsWMrM" alt="Canlı Şömine Ambiyansı" class="absolute inset-0 w-full h-full object-cover ken-burns transition-opacity duration-surface-enter">
+    <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface/55 to-surface-dim/75"></div>
+
+    <!-- Üst Durum Çubuğu: Arka Plan Radyo & Otomatik Manzara Geçişi -->
+    <header class="relative z-10 px-gutter-xl pt-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">ARKA PLAN RADYO: AÇIK</span>
+        <span id="tv-amb-badge" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/90 border border-primary/60 text-secondary font-label text-label-sm" data-design-text-token="label-sm">OTOMATİK DEĞİŞİM • 30 SN</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="tv-auto-toggle" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/90 border border-outline-variant text-secondary font-label text-label-sm hover:border-primary">
+          <span data-design-text-token="label-sm">Oto Geçiş: Açık</span>
+        </button>
+        <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">21:45</span>
+      </div>
+    </header>
+
+    <!-- Alt Sahne: Radyo Çalar & Manzara Seçici -->
+    <main class="relative z-10 px-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Canlı Radyo Arka Plan Çaları -->
+      <section aria-label="Canlı Radyo Çalar" class="rounded-xl bg-surface-container/95 border border-primary/60 p-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-14 h-14 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">radio</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-live text-on-live font-label text-label-sm" data-design-text-token="label-sm">CANLI</span>
+              <span id="tv-scene-title" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">ŞÖMİNE ATEŞİ</span>
+            </div>
+            <h1 id="tv-radio-name" class="font-display text-headline-lg text-secondary" data-design-text-token="headline-lg">Diyanet Kur&#39;an Radyo</h1>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Arka planda kesintisiz çalar · 320 kbps AAC+</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-end gap-1.5 h-8" aria-hidden="true">
+            <span class="w-1.5 h-8 bg-primary rounded-sm eq-bar-1"></span>
+            <span class="w-1.5 h-8 bg-secondary rounded-sm eq-bar-2"></span>
+            <span class="w-1.5 h-8 bg-primary rounded-sm eq-bar-3"></span>
+            <span class="w-1.5 h-8 bg-secondary rounded-sm eq-bar-4"></span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Arka Plana Al</span>
+            </button>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg hover:border-primary">
+              <span data-design-text-token="label-lg">İstasyon Değiştir</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Canlı Manzara Galerisi (Şömine, İlkbahar, Kış, Anadolu) -->
+      <section aria-label="Canlı Manzaralar" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">Canlı Ambiyans Manzaraları</h2>
+        <div class="grid grid-cols-5 gap-gutter-md">
+          <button type="button" data-img="../../images/ambience_somine.jpg" data-title="ŞÖMİNE ATEŞİ" class="amb-card rounded-lg overflow-hidden border-2 border-primary bg-surface-container text-left">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj-HT-hAy6Cuap9Ob-ensDwFE6xaLZpGVzEGJiL4j-tI_-eSPSH0wyQQvdtbLjW3bFfEeMhtYCnnPfVcz7Pv3slF_a1CiVp8LrgItLiX76nX4uAH1a3QhGQzt-YnZgYbafcDXMm2xKd-iY2spQQGfIv0Bd9nI67X0b6mPA-jVHnnshQ0Bu6soJJKGjDMFpcw-02geFBdETZzlJxMfq9iAmT0-OOltA3XcL8bUd_M97zibM44gkhzsWMrM" alt="Şömine" class="w-full h-24 object-cover">
+            <div class="p-gutter-sm">
+              <span class="font-title text-title-md text-primary block" data-design-text-token="title-md">Şömine Ateşi</span>
+            </div>
+          </button>
+
+          <button type="button" data-img="../../images/ambience_ilkbahar.jpg" data-title="İLKBAHAR VADİSİ" class="amb-card rounded-lg overflow-hidden border border-outline-variant bg-surface-container text-left hover:border-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsxRCNmgIqheSWXZB26pbtALJxQ4ClQrPe79Wi-sFeKWnnImewj_d9A6jsSBKWxtXbjnxl-oOwgyRUxoEP1c10PCybHPcs8LOfVQ9FdGfSiouNbcdXi7xzAy70PrtxINF9qCnXNvyUHAjxYADFi-fQSW4HYlnoYIq9G-QvWnp0fXeArMT2MOsGubsL6rzN4w11IeVp7yBA_f7xz842oL09p_ToYlXm5O6klQoFZJiSAkJQPGSPXotv0xKe" alt="İlkbahar" class="w-full h-24 object-cover">
+            <div class="p-gutter-sm">
+              <span class="font-title text-title-md text-secondary block" data-design-text-token="title-md">İlkbahar Vadisi</span>
+            </div>
+          </button>
+
+          <button type="button" data-img="../../images/ambience_kis.jpg" data-title="KIŞ ORMANI" class="amb-card rounded-lg overflow-hidden border border-outline-variant bg-surface-container text-left hover:border-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAW5pyEH-G7cb0zdp69YarN4gR8BZDzqS09MzaYLtE7G5-W9VGoAD0WSehxBz9zTpTH3f4a6TOHzuSL-ZB5_6O4CrQsXcUPbn_pjnUB3kF1A_11N4cYyPq_xoLXu1fTvS7t-SIr5tCvHgEWn9zI2MvrcRUm0z81TQtzyoeXdpdy4hKEyxtrdcOqWpbsqfcR2uCbOwFmlWlpqHvpR3pQV9UuULshoWMM7bvrm5hk45TXS5EwxG3p3Q" alt="Kış" class="w-full h-24 object-cover">
+            <div class="p-gutter-sm">
+              <span class="font-title text-title-md text-secondary block" data-design-text-token="title-md">Kış Ormanı</span>
+            </div>
+          </button>
+
+          <button type="button" data-img="../../images/hero_anadolu.jpg" data-title="ANADOLU GÜN BATIMI" class="amb-card rounded-lg overflow-hidden border border-outline-variant bg-surface-container text-left hover:border-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9uXtasKDQHPGmpRZm_9fR2f2bU0ZrUtpmsBtqzXZWctrCEjHIkxZk6KoZGbP8ifT2qAy_QxJ-HcZ1Tc7pBB6kQ2p8ipEXtsg1GVGn3aXEYN6LU6__8Hi3LvuHbYWImLyxq4Nq-VytdkrZukrxlJ_KVMZWCSqSBnTT2cmoOeK4dSF4dbii_7k0xi-xGCQUe056faus2zwdyQvrmfA-YTSBQJe5hUqQyHKv3G6E9slvkYAfbCNCHw" alt="Anadolu" class="w-full h-24 object-cover">
+            <div class="p-gutter-sm">
+              <span class="font-title text-title-md text-secondary block" data-design-text-token="title-md">Anadolu Akşamı</span>
+            </div>
+          </button>
+
+          <button type="button" data-img="../../images/film_kis.jpg" data-title="KARLI DAĞLAR" class="amb-card rounded-lg overflow-hidden border border-outline-variant bg-surface-container text-left hover:border-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAR4iAok-WmjcUkvfIJk_LukD3ta96GgHtzbgHson4gpGsEcVlmgpqU7Xld0iymcTmHrJGXQjN5dxXcX5DtMnxjutnv2zUPlvR2d5ER6rjrv10iek0G-ADRPAD8w5BfoPztgD0wN-zj7nEUEVFpvHYFFifzgucWCsI_55dItODGwO4kU0jwb-G_BiSmew3G6gAP3eY5p1ew-UOZ0Oc1yPt5uWDvETEFJkE56l6fHJwfXNU" alt="Karlı Dağlar" class="w-full h-24 object-cover">
+            <div class="p-gutter-sm">
+              <span class="font-title text-title-md text-secondary block" data-design-text-token="title-md">Karlı Dağlar</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.amb-card'));
+      const mainImg = document.getElementById('tv-amb-img');
+      const sceneTitle = document.getElementById('tv-scene-title');
+      let current = 0;
+
+      function selectScene(index) {
+        current = index % cards.length;
+        const c = cards[current];
+        mainImg.src = c.dataset.img;
+        sceneTitle.textContent = c.dataset.title;
+        cards.forEach((el, idx) => {
+          el.classList.toggle('border-2', idx === current);
+          el.classList.toggle('border-primary', idx === current);
+        });
+      }
+
+      cards.forEach((card, idx) => {
+        card.addEventListener('click', () => selectScene(idx));
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Card</title><style>
+:root{--primary:#D4AF37;--on-primary:#241A00;--primary-container:#E9C349;--live:#FF5449;--on-live:#400010;--surface:#0D0E12;--surface-container:#1A1B22;--surface-container-high:#24252E;--on-surface:#FFFFFF;--on-surface-variant:#D0C5AF;--outline-variant:#363020;}
+body{background:var(--surface);color:var(--on-surface);font-family:"Raleway",system-ui,sans-serif;margin:24px;}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+</style>
+<style>
+.card{width:240px;border-radius:12px;overflow:hidden;background:var(--surface-container);border:1px solid var(--outline-variant);color:var(--on-surface);font-family:"Raleway",sans-serif;text-align:left;padding:0;cursor:pointer}
+.card-elevated{}
+.card-action{}
+.card-interactive{transition:transform 120ms ease-out}
+.card-interactive:focus-visible,.card-interactive-2:focus-visible{outline:none;box-shadow:0 0 0 2px var(--primary);transform:scale(1.03)}
+.card-interactive-2{width:240px;border-radius:12px;background:var(--surface-container-high);border:1px solid var(--outline-variant);padding:12px;color:var(--on-surface);font-family:"Raleway",sans-serif;text-align:left;cursor:pointer;transition:transform 120ms ease-out}
+.card-media{height:135px;background:var(--surface-container-high)}
+.card-body{padding:12px}
+.card-title{font:600 16px/22px "Bodoni Moda",sans-serif;margin:0}
+.card-meta{font:400 12px/16px "Raleway",sans-serif;color:var(--on-surface-variant);margin:4px 0 0}
+</style></head><body>
+<!-- COMPONENT: card-elevated -->
+<div class="card card-elevated"><div class="card-media"></div><div class="card-body"><p class="card-title">TRT Belgesel</p><p class="card-meta">Canlı · Belgesel</p></div></div>
+<!-- COMPONENT: card-action -->
+<div class="card card-action"><div class="card-media"></div><div class="card-body"><p class="card-title">Kış Yağmuru</p><p class="card-meta">1s 42dk</p></div></div>
+<!-- COMPONENT: card-interactive -->
+<div class="card card-interactive" tabindex="0" data-focusable><div class="card-media"></div><div class="card-body"><p class="card-title">Radyo Eksen</p><p class="card-meta">98.4 FM</p></div></div>
+<!-- COMPONENT: card-interactive-2 -->
+<div class="card-interactive-2" tabindex="0" data-focusable><p class="card-title">Fener Bekçisi</p><p class="card-meta">Dizi · 6 bölüm</p></div>
+</body></html>

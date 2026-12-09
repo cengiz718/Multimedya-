@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android TV Kıble Pusulası ve Cami Bulucu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4AF37',
+        'on-primary': '#241A00',
+        'primary-container': '#E9C349',
+        'on-primary-container': '#241A00',
+        'gold-soft': '#FFE088',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#1A1B20',
+        'secondary-container': '#E2E2E2',
+        'on-secondary-container': '#1A1C1C',
+        'live': '#FF5449',
+        'on-live': '#400010',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0D0E12',
+        'on-background': '#FFFFFF',
+        'surface': '#0D0E12',
+        'surface-dim': '#08090C',
+        'surface-bright': '#2F303A',
+        'surface-container-lowest': '#08090C',
+        'surface-container-low': '#14151B',
+        'surface-container': '#1A1B22',
+        'surface-container-high': '#24252E',
+        'surface-container-highest': '#2F303A',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#363020',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '280ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&amp;family=Raleway:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes needleSway {
+      0%, 100% { transform: rotate(151deg); }
+      50% { transform: rotate(153deg); }
+    }
+    .qibla-needle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: needleSway 3.5s ease-in-out infinite;
+    }
+  :focus-visible, [data-focusable] { outline: none !important; box-shadow: 0 0 0 2px #D4AF37 !important; }
+</style>
+<link rel="stylesheet" href="../../../theme.css"/>
+<script src="../../../theme.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Kenar Navigasyon -->
+    <aside class="w-24 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center justify-between py-gutter-lg z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-gutter-xl">
+        <a href="#ana" class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center" aria-label="Vakit Ana Sayfa">
+          <span class="font-display text-headline-md" data-design-text-token="headline-md">V</span>
+        </a>
+
+        <nav aria-label="Ana Menü" class="flex flex-col items-center gap-gutter-md">
+          <a href="#vitrin" class="w-12 h-12 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center hover:border-primary hover:text-primary" aria-label="Vitrin">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+          </a>
+          <a href="#kible" class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center" aria-label="Kıble ve Camiler">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+          </a>
+          <a href="#kuran" class="w-12 h-12 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center hover:border-primary hover:text-primary" aria-label="Kur&#39;an">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+          </a>
+          <a href="#canli" class="w-12 h-12 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center hover:border-primary hover:text-primary" aria-label="Canlı TV">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">live_tv</span>
+          </a>
+        </nav>
+      </div>
+
+      <a href="#ayarlar" class="w-11 h-11 rounded-full bg-surface-container text-secondary border border-outline-variant flex items-center justify-center hover:border-primary hover:text-primary" aria-label="Ayarlar">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+      </a>
+    </aside>
+
+    <!-- Ana İçerik -->
+    <main class="flex-1 min-w-0 px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Üst Konum Seçici Başlık -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-display text-headline-lg text-secondary" data-design-text-token="headline-lg">Kıble Pusulası &amp; Yakındaki Camiler</h1>
+          <p id="tv-qibla-loc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Konum: İstanbul, Kadıköy (40.990° K, 29.029° D) · GPS Doğrulandı</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="tv-qibla-city" aria-label="Konum Seç" class="rounded-full bg-surface-container border border-primary text-secondary font-body text-body-md px-gutter-md py-gutter-xs">
+            <option value="istanbul">İstanbul, Kadıköy</option>
+            <option value="ankara">Ankara, Çankaya</option>
+            <option value="izmir">İzmir, Konak</option>
+            <option value="konya">Konya, Selçuklu</option>
+          </select>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">OTOMATİK KONUM</span>
+        </div>
+      </header>
+
+      <!-- İki Sütunlu Kıble Pusulası ve Yakındaki Camiler -->
+      <div class="grid grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Sol 5 Sütun: Kıble Pusulası -->
+        <section aria-label="Kıble Pusulası" class="col-span-5 rounded-xl bg-surface-container border border-primary/60 p-gutter-xl flex flex-col items-center justify-between gap-gutter-lg">
+          <div class="w-full flex items-center justify-between">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">KÂBE YÖNÜ</span>
+            <span id="tv-qibla-deg" class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">151.4° GD</span>
+          </div>
+
+          <!-- Altın Pusula Kadranı -->
+          <div class="relative w-64 h-64 flex items-center justify-center">
+            <svg viewBox="0 0 220 220" class="w-full h-full" aria-hidden="true">
+              <circle cx="110" cy="110" r="102" fill="#14151B" stroke="#363020" stroke-width="2"></circle>
+              <circle cx="110" cy="110" r="84" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 6"></circle>
+              <text x="110" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-family="Raleway" font-weight="700">K</text>
+              <text x="198" y="115" text-anchor="middle" fill="#D0C5AF" font-size="12" font-family="Raleway">D</text>
+              <text x="110" y="206" text-anchor="middle" fill="#D0C5AF" font-size="12" font-family="Raleway">G</text>
+              <text x="22" y="115" text-anchor="middle" fill="#D0C5AF" font-size="12" font-family="Raleway">B</text>
+              <g class="qibla-needle" style="transform-box: fill-box; transform-origin: center;">
+                <polygon points="110,28 118,110 110,100 102,110" fill="#D4AF37"></polygon>
+                <polygon points="110,192 116,110 110,120 104,110" fill="#363020"></polygon>
+                <circle cx="110" cy="110" r="8" fill="#FFFFFF" stroke="#D4AF37" stroke-width="3"></circle>
+              </g>
+            </svg>
+          </div>
+
+          <div class="w-full grid grid-cols-2 gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+            <div class="p-gutter-sm rounded-md bg-surface-container-high text-center">
+              <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">KÂBE MESAFE</span>
+              <span id="tv-qibla-dist" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">2.398 KM</span>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-surface-container-high text-center">
+              <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">KALİBRASYON</span>
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">YÜKSEK</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sağ 7 Sütun: Konuma Göre Yakındaki Camiler -->
+        <section aria-label="Yakındaki Camiler" class="col-span-7 rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">mosque</span>
+              <h2 class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">Yakındaki Camiler</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">DİYANET REHBERİ</span>
+          </div>
+
+          <div id="tv-mosque-list" class="flex flex-col gap-gutter-sm">
+            <article class="rounded-lg bg-surface-container-high border border-primary/50 p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mosque</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-lg text-secondary" data-design-text-token="title-lg">Osman Ağa Camii</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Caferağa Mah. · Şadırvan &amp; Kadınlar Bölümü</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <div class="text-right">
+                  <span class="font-mono text-mono-sm text-primary block tabular-nums" data-design-text-token="mono-sm">280 m</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">3 dk yürüme</span>
+                </div>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Yol Tarifi</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mosque</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-lg text-secondary" data-design-text-token="title-lg">Söğütlüçeşme Camii</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Hasanpaşa · Engelli Erişimi &amp; Otopark</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <div class="text-right">
+                  <span class="font-mono text-mono-sm text-secondary block tabular-nums" data-design-text-token="mono-sm">640 m</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">8 dk yürüme</span>
+                </div>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-sm hover:border-primary">
+                  <span data-design-text-token="label-sm">Yol Tarifi</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mosque</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-lg text-secondary" data-design-text-token="title-lg">Moda Camii</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Moda Cad. · Açık Avlu &amp; Abdesthane</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <div class="text-right">
+                  <span class="font-mono text-mono-sm text-secondary block tabular-nums" data-design-text-token="mono-sm">920 m</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">11 dk yürüme</span>
+                </div>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-sm hover:border-primary">
+                  <span data-design-text-token="label-sm">Yol Tarifi</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const data = {
+        istanbul: { loc: 'Konum: İstanbul, Kadıköy (40.990° K, 29.029° D) · GPS Doğrulandı', deg: '151.4° GD', dist: '2.398 KM' },
+        ankara: { loc: 'Konum: Ankara, Çankaya (39.920° K, 32.854° D) · GPS Doğrulandı', deg: '157.8° GD', dist: '2.164 KM' },
+        izmir: { loc: 'Konum: İzmir, Konak (38.419° K, 27.128° D) · GPS Doğrulandı', deg: '144.6° GD', dist: '2.215 KM' },
+        konya: { loc: 'Konum: Konya, Selçuklu (37.874° K, 32.493° D) · GPS Doğrulandı', deg: '154.2° GD', dist: '1.940 KM' }
+      };
+      const select = document.getElementById('tv-qibla-city');
+      if (select) {
+        select.addEventListener('change', () => {
+          const item = data[select.value];
+          if (!item) return;
+          document.getElementById('tv-qibla-loc').textContent = item.loc;
+          document.getElementById('tv-qibla-deg').textContent = item.deg;
+          document.getElementById('tv-qibla-dist').textContent = item.dist;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

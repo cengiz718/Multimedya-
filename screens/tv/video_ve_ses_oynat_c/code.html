@@ -1,0 +1,641 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android TV Video ve Ses Oynatıcı</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4AF37',
+        'on-primary': '#241A00',
+        'primary-container': '#E9C349',
+        'on-primary-container': '#241A00',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#1A1B20',
+        'secondary-container': '#E2E2E2',
+        'on-secondary-container': '#1A1C1C',
+        'live': '#FF5449',
+        'on-live': '#400010',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0D0E12',
+        'on-background': '#FFFFFF',
+        'surface': '#0D0E12',
+        'surface-dim': '#08090C',
+        'surface-bright': '#2F303A',
+        'surface-container-lowest': '#08090C',
+        'surface-container-low': '#14151B',
+        'surface-container': '#1A1B22',
+        'surface-container-high': '#24252E',
+        'surface-container-highest': '#2F303A',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#363020',
+        'inverse-surface': '#FFFFFF',
+        'inverse-on-surface': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'focus-shift': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'focus-shift': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-shift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Bodoni+Moda:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tv-focusable:focus { outline: none; }
+    .tv-focusable.is-focused { box-shadow: 0 0 0 2px #D4AF37; transform: scale(1.04); }
+  :focus-visible, [data-focusable] { outline: none !important; box-shadow: 0 0 0 2px #D4AF37 !important; }
+</style>
+<link rel="stylesheet" href="../../../theme.css"/>
+<script src="../../../theme.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <main class="relative min-h-[1024px] flex flex-col justify-between bg-surface-container-lowest overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Full-Bleed Video Frame -->
+    <img id="tv-video-frame" src="https://lh3.googleusercontent.com/aida/ALJJyrA9uXtasKDQHPGmpRZm_9fR2f2bU0ZrUtpmsBtqzXZWctrCEjHIkxZk6KoZGbP8ifT2qAy_QxJ-HcZ1Tc7pBB6kQ2p8ipEXtsg1GVGn3aXEYN6LU6__8Hi3LvuHbYWImLyxq4Nq-VytdkrZukrxlJ_KVMZWCSqSBnTT2cmoOeK4dSF4dbii_7k0xi-xGCQUe056faus2zwdyQvrmfA-YTSBQJe5hUqQyHKv3G6E9slvkYAfbCNCHw" alt="Anadolu&#39;nun Gizli Sesleri — Bölüm 1 sahnesi" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300">
+    <!-- Top and Bottom Scrims (Zero Blur, Low-RAM Friendly) -->
+    <div class="absolute inset-0 bg-gradient-to-b from-surface/90 via-surface/20 to-surface/95"></div>
+
+    <!-- Top Contextual Player Header (Auto-Hide OSD) -->
+    <header id="tv-player-header" class="relative z-10 px-page-margin pt-gutter-lg flex items-center justify-between gap-gutter-lg transition-opacity duration-300">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#back" data-tv-item="true" aria-label="Geri Dön" class="tv-focusable inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-high text-on-surface border border-outline-variant transition-transform duration-focus-shift ease-focus-shift">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="tv-channel-badge" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-live text-on-live font-label text-label-sm">CANLI · CH 01</span>
+            <span id="tv-channel-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1080p · Hızlı Geçiş · Türkçe 5.1</span>
+          </div>
+          <h1 id="tv-channel-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+            TRT Belgesel — Anadolu&#39;nun Gizli Sesleri
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right: Voice Command, Numeric OSD, Channel List Toggle & Audio/Video Mode Switch -->
+      <div class="flex items-center gap-gutter-sm">
+        <span id="tv-num-osd" data-design-text-token="mono-sm" class="hidden font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary tabular-nums shrink-0 whitespace-nowrap">KANAL: --</span>
+
+        <button type="button" id="tv-voice-btn" data-tv-item="true" aria-label="Sesli Komut ile Kanal Değiştir" class="tv-focusable inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label transition-transform duration-focus-shift ease-focus-shift shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">mic</span>
+          <span id="tv-voice-label" data-design-text-token="label-lg" class="text-label-lg">Sesli Komut</span>
+        </button>
+
+        <button type="button" id="tv-toggle-channels" data-tv-item="true" class="tv-focusable inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-primary border border-primary font-label transition-transform duration-focus-shift ease-focus-shift shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Kanallar</span>
+          <span id="osd-countdown-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-surface-container-lowest text-primary tabular-nums">5s</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-xs bg-surface-container-high p-gutter-xs rounded-full border border-outline-variant">
+          <button type="button" id="mode-video" data-tv-item="true" class="tv-focusable px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label inline-flex items-center gap-gutter-xs transition-transform duration-focus-shift ease-focus-shift shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Video</span>
+          </button>
+          <button type="button" id="mode-audio" data-tv-item="true" class="tv-focusable px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label inline-flex items-center gap-gutter-xs transition-transform duration-focus-shift ease-focus-shift shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">headphones</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Sadece Ses</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-Over Quick Channel List Drawer (Auto-Hides with 3s / 5s / 8s Timer) -->
+    <aside id="tv-channel-drawer" aria-label="Hızlı Kanallar Listesi" class="relative z-20 mx-page-margin my-gutter-sm self-start w-full max-w-xl rounded-md bg-surface-container-lowest/95 border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm transition-opacity duration-300">
+      <div class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">live_tv</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Numaralı Kanal Listesi (01–06)</h2>
+        </div>
+        <span id="drawer-timer-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Oto Gizle: 5 sn</span>
+      </div>
+
+      <div id="tv-channel-list" class="grid grid-cols-2 gap-gutter-xs">
+        <button type="button" data-num="1" data-ch="01" data-name="TRT Belgesel" data-prog="Anadolu&#39;nun Gizli Sesleri" data-img="../../images/hero_anadolu.jpg" data-tv-item="true" class="tv-channel-item tv-focusable text-left p-gutter-sm rounded bg-surface-container-high border border-primary flex items-center justify-between gap-gutter-xs transition-transform duration-focus-shift ease-focus-shift">
+          <span class="font-title text-title-md text-on-surface truncate">01 · TRT Belgesel</span>
+          <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">play_arrow</span>
+        </button>
+
+        <button type="button" data-num="2" data-ch="02" data-name="TRT 1 HD" data-prog="Gönül Dağı — Yeni Bölüm" data-img="../../images/dizi_sahne.jpg" data-tv-item="true" class="tv-channel-item tv-focusable text-left p-gutter-sm rounded bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-xs transition-transform duration-focus-shift ease-focus-shift">
+          <span class="font-title text-title-md text-on-surface truncate">02 · TRT 1 HD</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">tv</span>
+        </button>
+
+        <button type="button" data-num="3" data-ch="03" data-name="Vakit Haber HD" data-prog="Gece Bülteni · 21:40" data-img="../../images/tv_haber.jpg" data-tv-item="true" class="tv-channel-item tv-focusable text-left p-gutter-sm rounded bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-xs transition-transform duration-focus-shift ease-focus-shift">
+          <span class="font-title text-title-md text-on-surface truncate">03 · Vakit Haber HD</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">newspaper</span>
+        </button>
+
+        <button type="button" data-num="4" data-ch="04" data-name="Sinema Kulübü" data-prog="Kış Yağmuru (2025)" data-img="../../images/film_kis.jpg" data-tv-item="true" class="tv-channel-item tv-focusable text-left p-gutter-sm rounded bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-xs transition-transform duration-focus-shift ease-focus-shift">
+          <span class="font-title text-title-md text-on-surface truncate">04 · Sinema Kulübü</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">movie</span>
+        </button>
+
+        <button type="button" data-num="5" data-ch="05" data-name="Diyanet TV" data-prog="Kur&#39;an-ı Kerim Tilaveti" data-img="../../images/tv_belgesel.jpg" data-tv-item="true" class="tv-channel-item tv-focusable text-left p-gutter-sm rounded bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-xs transition-transform duration-focus-shift ease-focus-shift">
+          <span class="font-title text-title-md text-on-surface truncate">05 · Diyanet TV</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">mosque</span>
+        </button>
+
+        <button type="button" data-num="6" data-ch="06" data-name="Diyanet Kur&#39;an Radyo" data-prog="Kesintisiz Hatim Yayını" data-img="../../images/ambience_somine.jpg" data-tv-item="true" class="tv-channel-item tv-focusable text-left p-gutter-sm rounded bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-xs transition-transform duration-focus-shift ease-focus-shift">
+          <span class="font-title text-title-md text-on-surface truncate">06 · Kur&#39;an Radyo</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">radio</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Bottom D-Pad Player HUD (Auto-Hide OSD) -->
+    <section id="tv-player-hud" aria-label="Oynatıcı kontrolleri" class="relative z-10 px-page-margin pb-gutter-xl flex flex-col gap-gutter-md transition-opacity duration-300">
+      <!-- ±5 Saat Time-Shift & Scrubbing Bar -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-live text-on-live font-label text-label-sm">TIME-SHIFT ±5 SAAT</span>
+            <span id="time-current" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">-01:18:24</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">CANLI (00:00:00)</span>
+        </div>
+        <div class="relative w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+          <div id="progress-fill" class="h-full w-3/4 rounded-full bg-primary"></div>
+        </div>
+        <div class="flex items-center justify-between text-on-surface-variant">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">-05:00:00</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">-02:30:00</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">ŞİMDİ</span>
+        </div>
+      </div>
+
+      <!-- Remote Control Action Row -->
+      <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+        <!-- Left: OSD & Channel List Auto-Hide Timer (3 / 5 / 8 sn) + Buffer -->
+        <div class="flex items-center gap-gutter-xs">
+          <div id="osd-timeout-group" class="inline-flex items-center gap-1 p-1 rounded bg-surface-container-high border border-outline-variant" role="group" aria-label="Otomatik gizleme süresi">
+            <span data-design-text-token="label-sm" class="px-gutter-xs font-label text-label-sm text-on-surface-variant">Gizle:</span>
+            <button type="button" data-timeout="3" data-tv-item="true" class="osd-timeout-btn tv-focusable px-gutter-sm py-1 rounded-sm text-on-surface-variant font-mono text-mono-sm">3 sn</button>
+            <button type="button" data-timeout="5" data-tv-item="true" class="osd-timeout-btn tv-focusable px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm">5 sn</button>
+            <button type="button" data-timeout="8" data-tv-item="true" class="osd-timeout-btn tv-focusable px-gutter-sm py-1 rounded-sm text-on-surface-variant font-mono text-mono-sm">8 sn</button>
+          </div>
+
+          <button type="button" id="tv-buffer-btn" data-tv-item="true" class="tv-focusable inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high text-primary border border-primary font-label transition-transform duration-focus-shift ease-focus-shift shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">memory</span>
+            <span id="tv-buffer-label" data-design-text-token="label-lg" class="text-label-lg">Donmasız Tampon: 10sn</span>
+          </button>
+        </div>
+
+        <!-- Center Primary Playback & ±5h Time-Shift Controls -->
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="ch-prev-btn" data-tv-item="true" aria-label="Önceki Kanal" class="tv-focusable px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm">CH-</button>
+          <button type="button" data-shift="-60" data-tv-item="true" class="tv-shift-btn tv-focusable px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm">-1s</button>
+          <button type="button" data-tv-item="true" aria-label="10 saniye geri sar" class="tv-focusable inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface border border-outline-variant transition-transform duration-focus-shift ease-focus-shift">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">replay_10</span>
+          </button>
+
+          <button type="button" id="tv-play-toggle" data-tv-item="true" aria-label="Oynat veya Duraklat" class="tv-focusable is-focused inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-primary text-on-primary font-label transition-transform duration-focus-shift ease-focus-shift">
+            <span id="tv-play-icon" class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+            <span id="tv-play-label" data-design-text-token="label-lg" class="text-label-lg">Duraklat</span>
+          </button>
+
+          <button type="button" data-tv-item="true" aria-label="10 saniye ileri sar" class="tv-focusable inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface border border-outline-variant transition-transform duration-focus-shift ease-focus-shift">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forward_10</span>
+          </button>
+          <button type="button" data-shift="60" data-tv-item="true" class="tv-shift-btn tv-focusable px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm">+1s</button>
+          <button type="button" id="ch-next-btn" data-tv-item="true" aria-label="Sonraki Kanal" class="tv-focusable px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm">CH+</button>
+        </div>
+
+        <!-- Right Quality, Backup Stream & Auto A/V Sync -->
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" id="tv-avsync-btn" data-tv-item="true" class="tv-focusable inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high text-primary border border-primary font-label transition-transform duration-focus-shift ease-focus-shift shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+            <span id="tv-avsync-label" data-design-text-token="label-lg" class="text-label-lg">Oto Senkron · 0 ms</span>
+          </button>
+          <button type="button" id="tv-reconnect-btn" data-tv-item="true" class="tv-focusable inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high text-primary border border-outline-variant font-label transition-transform duration-focus-shift ease-focus-shift shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+            <span id="tv-reconnect-label" data-design-text-token="label-lg" class="text-label-lg">Oto Yedek Akış</span>
+          </button>
+          <button type="button" id="tv-abr-btn" data-tv-item="true" class="tv-focusable inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label transition-transform duration-focus-shift ease-focus-shift shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span id="tv-abr-label" data-design-text-token="label-lg" class="text-label-lg">HW+ · Oto ABR</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- D-Pad Hint Footer -->
+      <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant text-on-surface-variant">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">0-9: Kanal Numarası · CH+/CH-: Hızlı Geçiş · Sesli Komut: &#34;Kanal 3&#34; · OSD: 3/5/8 sn</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Ses &amp; Görüntü Oto Senkron (0 ms) · Donma Önleme Aktif</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const playBtn = document.getElementById('tv-play-toggle');
+      const playIcon = document.getElementById('tv-play-icon');
+      const playLabel = document.getElementById('tv-play-label');
+      const headerEl = document.getElementById('tv-player-header');
+      const hudEl = document.getElementById('tv-player-hud');
+      const drawerEl = document.getElementById('tv-channel-drawer');
+      const toggleChannelsBtn = document.getElementById('tv-toggle-channels');
+      const countdownBadge = document.getElementById('osd-countdown-badge');
+      const drawerTimerLabel = document.getElementById('drawer-timer-label');
+      const channelItems = Array.from(document.querySelectorAll('.tv-channel-item'));
+      const timeoutBtns = Array.from(document.querySelectorAll('.osd-timeout-btn'));
+      const videoFrame = document.getElementById('tv-video-frame');
+      const chBadge = document.getElementById('tv-channel-badge');
+      const chTitle = document.getElementById('tv-channel-title');
+      const chPrevBtn = document.getElementById('ch-prev-btn');
+      const chNextBtn = document.getElementById('ch-next-btn');
+      const numOsdEl = document.getElementById('tv-num-osd');
+      const voiceBtn = document.getElementById('tv-voice-btn');
+      const voiceLabel = document.getElementById('tv-voice-label');
+
+      let playing = true;
+      let autoHideSeconds = 5;
+      let remaining = 5;
+      let hideTimer = null;
+      let activeChannelIndex = 0;
+      let digitBuffer = '';
+      let digitTimer = null;
+
+      function showOsdAndResetTimer() {
+        headerEl.classList.remove('opacity-0', 'pointer-events-none');
+        hudEl.classList.remove('opacity-0', 'pointer-events-none');
+        drawerEl.classList.remove('opacity-0', 'pointer-events-none');
+        remaining = autoHideSeconds;
+        countdownBadge.textContent = remaining + 's';
+        drawerTimerLabel.textContent = 'Oto Gizle: ' + autoHideSeconds + ' sn';
+
+        if (hideTimer) clearInterval(hideTimer);
+        hideTimer = setInterval(() => {
+          remaining -= 1;
+          if (remaining > 0) {
+            countdownBadge.textContent = remaining + 's';
+          } else {
+            clearInterval(hideTimer);
+            headerEl.classList.add('opacity-0', 'pointer-events-none');
+            hudEl.classList.add('opacity-0', 'pointer-events-none');
+            drawerEl.classList.add('opacity-0', 'pointer-events-none');
+          }
+        }, 1000);
+      }
+
+      function showNumericOsd(text) {
+        if (!numOsdEl) return;
+        numOsdEl.textContent = text;
+        numOsdEl.classList.remove('hidden');
+        setTimeout(() => {
+          if (!digitBuffer) numOsdEl.classList.add('hidden');
+        }, 2200);
+      }
+
+      timeoutBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          autoHideSeconds = Number(btn.getAttribute('data-timeout')) || 5;
+          timeoutBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          showOsdAndResetTimer();
+        });
+      });
+
+      function switchChannel(idx) {
+        activeChannelIndex = (idx + channelItems.length) % channelItems.length;
+        const target = channelItems[activeChannelIndex];
+        if (!target) return;
+        channelItems.forEach((c, i) => {
+          const isCurrent = i === activeChannelIndex;
+          c.classList.toggle('bg-surface-container-high', isCurrent);
+          c.classList.toggle('border-primary', isCurrent);
+          c.classList.toggle('bg-surface-container', !isCurrent);
+          c.classList.toggle('border-outline-variant', !isCurrent);
+        });
+        chBadge.textContent = 'CANLI · CH ' + target.getAttribute('data-ch');
+        chTitle.textContent = target.getAttribute('data-name') + ' — ' + target.getAttribute('data-prog');
+        videoFrame.src = target.getAttribute('data-img');
+        showNumericOsd('CH ' + target.getAttribute('data-ch') + ' · ' + target.getAttribute('data-name'));
+        showOsdAndResetTimer();
+      }
+
+      function switchChannelByNumber(num) {
+        const idx = channelItems.findIndex((el) => Number(el.getAttribute('data-num')) === num);
+        if (idx >= 0) {
+          switchChannel(idx);
+          return true;
+        }
+        return false;
+      }
+
+      function parseTurkishChannelCommand(transcript) {
+        const text = (transcript || '').toLowerCase().trim();
+        if (!text) return false;
+        if (text.includes('sonraki') || text.includes('ileri')) {
+          switchChannel(activeChannelIndex + 1);
+          return true;
+        }
+        if (text.includes('önceki') || text.includes('geri')) {
+          switchChannel(activeChannelIndex - 1);
+          return true;
+        }
+        const digitMatch = text.match(/\b0?(\d{1,2})\b/);
+        if (digitMatch && switchChannelByNumber(Number(digitMatch[1]))) {
+          return true;
+        }
+        const wordNums = [
+          ['birinci', 1], ['bir', 1],
+          ['ikinci', 2], ['iki', 2],
+          ['üçüncü', 3], ['üç', 3],
+          ['dördüncü', 4], ['dört', 4],
+          ['beşinci', 5], ['beş', 5],
+          ['altıncı', 6], ['altı', 6]
+        ];
+        for (const [word, num] of wordNums) {
+          if (text.includes(word)) return switchChannelByNumber(num);
+        }
+        const nameIdx = channelItems.findIndex((el) => {
+          const name = (el.getAttribute('data-name') || '').toLowerCase();
+          return name && (text.includes(name) || name.split(' ').some((part) => part.length > 3 && text.includes(part)));
+        });
+        if (nameIdx >= 0) {
+          switchChannel(nameIdx);
+          return true;
+        }
+        return false;
+      }
+
+      if (voiceBtn) {
+        voiceBtn.addEventListener('click', () => {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          showOsdAndResetTimer();
+          if (SpeechRec) {
+            const rec = new SpeechRec();
+            rec.lang = 'tr-TR';
+            rec.interimResults = false;
+            rec.maxAlternatives = 1;
+            voiceLabel.textContent = 'Dinliyor...';
+            rec.onresult = (ev) => {
+              const spoken = ev.results[0][0].transcript;
+              const ok = parseTurkishChannelCommand(spoken);
+              voiceLabel.textContent = ok ? 'Açıldı: ' + spoken : 'Sesli Komut';
+              setTimeout(() => { voiceLabel.textContent = 'Sesli Komut'; }, 2200);
+            };
+            rec.onerror = () => {
+              voiceLabel.textContent = 'Sesli Komut';
+            };
+            rec.start();
+          } else {
+            const nextNum = ((activeChannelIndex + 1) % channelItems.length) + 1;
+            voiceLabel.textContent = 'Kanal ' + nextNum + '...';
+            parseTurkishChannelCommand('kanal ' + nextNum);
+            setTimeout(() => { voiceLabel.textContent = 'Sesli Komut'; }, 1800);
+          }
+        });
+      }
+
+      channelItems.forEach((btn, idx) => {
+        btn.addEventListener('click', () => switchChannel(idx));
+      });
+
+      chPrevBtn.addEventListener('click', () => switchChannel(activeChannelIndex - 1));
+      chNextBtn.addEventListener('click', () => switchChannel(activeChannelIndex + 1));
+
+      toggleChannelsBtn.addEventListener('click', () => {
+        drawerEl.classList.toggle('hidden');
+        showOsdAndResetTimer();
+      });
+
+      playBtn.addEventListener('click', () => {
+        playing = !playing;
+        playIcon.textContent = playing ? 'pause' : 'play_arrow';
+        playLabel.textContent = playing ? 'Duraklat' : 'Oynat';
+        showOsdAndResetTimer();
+      });
+
+      function getVisibleFocusables() {
+        return Array.from(document.querySelectorAll('.tv-focusable')).filter((el) => el.offsetParent !== null);
+      }
+
+      function setFocus(target) {
+        document.querySelectorAll('.tv-focusable').forEach((el) => el.classList.remove('is-focused'));
+        if (target) {
+          target.classList.add('is-focused');
+          target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      }
+
+      document.addEventListener('keydown', (e) => {
+        showOsdAndResetTimer();
+        if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          digitBuffer = (digitBuffer + e.key).slice(-2);
+          showNumericOsd('KANAL: ' + digitBuffer.padStart(2, '0'));
+          if (digitTimer) clearTimeout(digitTimer);
+          digitTimer = setTimeout(() => {
+            const targetNum = Number(digitBuffer);
+            digitBuffer = '';
+            if (targetNum > 0) switchChannelByNumber(targetNum);
+          }, 900);
+          return;
+        }
+
+        const items = getVisibleFocusables();
+        if (!items.length) return;
+        let currentIndex = items.findIndex((el) => el.classList.contains('is-focused'));
+        if (currentIndex < 0) currentIndex = 0;
+
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          playRemoteClick('nav');
+          setFocus(items[(currentIndex + 1) % items.length]);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          playRemoteClick('nav');
+          setFocus(items[(currentIndex - 1 + items.length) % items.length]);
+        } else if (e.key === 'PageUp' || e.key === '+') {
+          e.preventDefault();
+          playRemoteClick('ok');
+          switchChannel(activeChannelIndex + 1);
+        } else if (e.key === 'PageDown' || e.key === '-') {
+          e.preventDefault();
+          playRemoteClick('ok');
+          switchChannel(activeChannelIndex - 1);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          playRemoteClick('ok');
+          if (digitBuffer) {
+            const targetNum = Number(digitBuffer);
+            digitBuffer = '';
+            if (digitTimer) clearTimeout(digitTimer);
+            switchChannelByNumber(targetNum);
+          } else {
+            items[currentIndex].click();
+          }
+        }
+      });
+
+      let audioCtx = null;
+      function playRemoteClick(kind) {
+        try {
+          if (localStorage.getItem('vakit_remote_click') === 'off') return;
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          if (kind === 'ok') {
+            osc.frequency.setValueAtTime(1280, now);
+            osc.frequency.exponentialRampToValueAtTime(460, now + 0.026);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.03);
+          } else {
+            osc.frequency.setValueAtTime(920, now);
+            osc.frequency.exponentialRampToValueAtTime(320, now + 0.016);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.02);
+          }
+        } catch (_) {}
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('.tv-focusable, button, a')) {
+          playRemoteClick('ok');
+        }
+      });
+
+      document.addEventListener('mousemove', showOsdAndResetTimer);
+
+      const bufferBtn = document.getElementById('tv-buffer-btn');
+      const bufferLabel = document.getElementById('tv-buffer-label');
+      const reconnectBtn = document.getElementById('tv-reconnect-btn');
+      const reconnectLabel = document.getElementById('tv-reconnect-label');
+      const abrBtn = document.getElementById('tv-abr-btn');
+      const abrLabel = document.getElementById('tv-abr-label');
+      const bufferPresets = [10, 15, 5, 3];
+      let bufIdx = 0;
+      const abrModes = ['HW+ · Oto ABR', 'HW+ · 1080p', 'HW+ · 720p', 'HW+ · 480p'];
+      let abrIdx = 0;
+
+      if (bufferBtn && bufferLabel) {
+        bufferBtn.addEventListener('click', () => {
+          bufIdx = (bufIdx + 1) % bufferPresets.length;
+          bufferLabel.textContent = 'Donmasız Tampon: ' + bufferPresets[bufIdx] + 'sn';
+          showNumericOsd('TAMPON: ' + bufferPresets[bufIdx] + ' SN · DONMASIZ');
+          showOsdAndResetTimer();
+        });
+      }
+      if (reconnectBtn && reconnectLabel) {
+        reconnectBtn.addEventListener('click', () => {
+          reconnectLabel.textContent = 'Yedek Akış Aktif';
+          showNumericOsd('YEDEK SUNUCU · KESİNTİSİZ');
+          showOsdAndResetTimer();
+          setTimeout(() => { reconnectLabel.textContent = 'Oto Yedek Akış'; }, 2400);
+        });
+      }
+      if (abrBtn && abrLabel) {
+        abrBtn.addEventListener('click', () => {
+          abrIdx = (abrIdx + 1) % abrModes.length;
+          abrLabel.textContent = abrModes[abrIdx];
+          showNumericOsd('KALİTE: ' + abrModes[abrIdx]);
+          showOsdAndResetTimer();
+        });
+      }
+
+      const avSyncBtn = document.getElementById('tv-avsync-btn');
+      const avSyncLabel = document.getElementById('tv-avsync-label');
+      const avSyncModes = [
+        'Oto Senkron · 0 ms',
+        'Sinema · 5.1 Surround',
+        'Net Diyalog · Ses Güçlü',
+        'Gece Modu · Dengeli'
+      ];
+      let avIdx = 0;
+      if (avSyncBtn && avSyncLabel) {
+        avSyncBtn.addEventListener('click', () => {
+          avIdx = (avIdx + 1) % avSyncModes.length;
+          avSyncLabel.textContent = avSyncModes[avIdx];
+          showNumericOsd('SES & GÖRÜNTÜ: ' + avSyncModes[avIdx]);
+          showOsdAndResetTimer();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

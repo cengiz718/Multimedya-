@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android Mobil Ayarlar, Namaz Vakitleri ve Modüller</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4AF37',
+        'on-primary': '#241A00',
+        'primary-container': '#E9C349',
+        'on-primary-container': '#241A00',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#1A1B20',
+        'secondary-container': '#E2E2E2',
+        'on-secondary-container': '#1A1C1C',
+        'live': '#FF5449',
+        'on-live': '#400010',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0D0E12',
+        'on-background': '#FFFFFF',
+        'surface': '#0D0E12',
+        'surface-dim': '#08090C',
+        'surface-bright': '#2F303A',
+        'surface-container-lowest': '#08090C',
+        'surface-container-low': '#14151B',
+        'surface-container': '#1A1B22',
+        'surface-container-high': '#24252E',
+        'surface-container-highest': '#2F303A',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#363020',
+        'inverse-surface': '#FFFFFF',
+        'inverse-on-surface': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'focus-shift': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'focus-shift': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-shift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Bodoni+Moda:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<link rel="stylesheet" href="../../../theme.css"/>
+<script src="../../../theme.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col bg-surface pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top App Bar (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin-mobile py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="font-display text-title-md" data-design-text-token="title-md">V</span>
+        </div>
+        <span class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">Vakit</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="TV&#39;ye Yansıt" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">cast</span></button>
+        <button type="button" aria-label="İçerik Ara" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span></button>
+      </div>
+    </header>
+
+    <main class="px-page-margin-mobile pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Diyanet Namaz Vakitleri -->
+      <section aria-label="Diyanet Namaz Vakitleri" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">mosque</span>
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Namaz Vakitleri</h1>
+          </div>
+          <button id="mob-add-loc-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-primary text-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add_location_alt</span>
+            <span data-design-text-token="label-sm">Konum Ekle</span>
+          </button>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <p id="mob-ezan-loc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">İstanbul, Kadıköy · Oto Güncelleme</p>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">5sn Ezan</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" class="mob-vakit-btn rounded bg-surface-container-low border border-outline-variant p-gutter-xs text-center flex flex-col items-center gap-0.5">
+            <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">İmsak</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">06:24</span>
+            <span class="vakit-state font-label text-label-sm text-primary" data-design-text-token="label-sm">Ezan Açık</span>
+          </button>
+          <button type="button" class="mob-vakit-btn rounded bg-surface-container-low border border-outline-variant p-gutter-xs text-center flex flex-col items-center gap-0.5">
+            <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Güneş</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">07:54</span>
+            <span class="vakit-state font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sessiz</span>
+          </button>
+          <button type="button" class="mob-vakit-btn rounded bg-surface-container-low border border-outline-variant p-gutter-xs text-center flex flex-col items-center gap-0.5">
+            <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Öğle</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">13:08</span>
+            <span class="vakit-state font-label text-label-sm text-primary" data-design-text-token="label-sm">Ezan Açık</span>
+          </button>
+          <button type="button" class="mob-vakit-btn rounded bg-surface-container-low border border-outline-variant p-gutter-xs text-center flex flex-col items-center gap-0.5">
+            <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">İkindi</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">15:46</span>
+            <span class="vakit-state font-label text-label-sm text-primary" data-design-text-token="label-sm">5sn Uyarı</span>
+          </button>
+          <button type="button" class="mob-vakit-btn rounded bg-surface-container-low border border-outline-variant p-gutter-xs text-center flex flex-col items-center gap-0.5">
+            <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Akşam</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">18:10</span>
+            <span class="vakit-state font-label text-label-sm text-primary" data-design-text-token="label-sm">Ezan Açık</span>
+          </button>
+          <button type="button" class="mob-vakit-btn rounded bg-surface-container-high border border-primary p-gutter-xs text-center flex flex-col items-center gap-0.5">
+            <span class="block font-label text-label-sm text-primary" data-design-text-token="label-sm">Yatsı</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">19:33</span>
+            <span class="vakit-state font-label text-label-sm text-primary" data-design-text-token="label-sm">Ezan Açık</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- System & Security -->
+      <section class="mb-6" aria-labelledby="tema-baslik">
+<h2 id="tema-baslik" class="font-headline text-title-lg text-primary mb-3">Tema</h2>
+<div role="radiogroup" aria-label="Tema seçimi" class="grid gap-3">
+<button type="button" role="radio" aria-checked="true" data-theme-choice="gold" class="p-4 text-title-md flex items-center justify-between w-full text-left rounded-md bg-surface-container border border-outline-variant text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+<span class="flex items-center gap-3"><span class="w-6 h-6 rounded-full border border-outline-variant" style="background:#D4AF37"></span><span class="font-title font-semibold">Siyah &amp; Gold</span></span>
+<span class="theme-check text-primary font-label text-label-sm uppercase">Aktif</span>
+</button>
+<button type="button" role="radio" aria-checked="false" data-theme-choice="green" class="p-4 text-title-md flex items-center justify-between w-full text-left rounded-md bg-surface-container border border-outline-variant text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+<span class="flex items-center gap-3"><span class="w-6 h-6 rounded-full border border-outline-variant" style="background:#4EDEA3"></span><span class="font-title font-semibold">Zümrüt Yeşil</span></span>
+<span class="theme-check text-primary font-label text-label-sm uppercase"></span>
+</button>
+<a href="../kaynaklar_ve_20_tema/code.html" class="p-4 text-title-md flex items-center justify-between rounded-md bg-surface-container border border-outline-variant text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+<span class="font-title font-semibold">Tüm temalar · Tema Stüdyosu</span>
+<span class="text-on-surface-variant">›</span>
+</a>
+</div>
+</section>
+<section aria-label="Sistem ve Güvenlik" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Ayarlar &amp; Modüller</h2>
+        <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+          <span class="font-title text-title-md text-on-surface">+18 Koruması</span>
+          <span class="px-gutter-sm py-0.5 rounded-sm bg-live text-on-live font-label text-label-sm">KİLİTLİ KAPALI</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+          <span class="font-title text-title-md text-on-surface">Dil &amp; Altyazı</span>
+          <span class="font-label text-label-sm text-primary">Türkçe · Altyazı Açık</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+          <span class="font-title text-title-md text-on-surface">Düşük RAM &amp; Güncelleme</span>
+          <span class="font-label text-label-sm text-primary">Aktif · Oto v4.2</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+          <span class="font-title text-title-md text-on-surface">Haber &amp; Meteoroloji</span>
+          <span class="font-label text-label-sm text-primary">AA, TRT · 14°C</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+          <span class="font-title text-title-md text-on-surface">Podcast Modülü</span>
+          <span class="font-label text-label-sm text-primary">Açık</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+          <span class="font-title text-title-md text-on-surface">Ekran Yönü (Yatay / Dikey)</span>
+          <span class="font-label text-label-sm text-primary">Otomatik (Sensör)</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+          <span class="font-title text-title-md text-on-surface">Donma Önleme &amp; Oto Bağlan</span>
+          <span class="font-label text-label-sm text-primary">Akıllı Tampon · Oto ABR</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+          <span class="font-title text-title-md text-on-surface">Ses &amp; Görüntü Senkronu</span>
+          <span class="font-label text-label-sm text-primary">Oto 0 ms · 5.1 EQ</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs">
+          <span class="font-title text-title-md text-on-surface">Çıkışta Programı Kapat</span>
+          <span class="px-gutter-sm py-0.5 rounded-sm bg-live text-on-live font-label text-label-sm">TAM KAPANIŞ</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Mobile Bottom Navigation (Shell Parity) -->
+    <nav aria-label="Alt gezinme" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 items-center">
+      <a href="#home" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Ana Sayfa</span></a>
+      <a href="#tv" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">live_tv</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Canlı</span></a>
+      <a href="#radio" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">radio</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Radyo</span></a>
+      <a href="#edu" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Eğitim</span></a>
+      <a href="#list" class="flex flex-col items-center gap-0.5 text-primary py-gutter-xs"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Ayarlar</span></a>
+    </nav>
+  </div>
+  <script>
+    (function () {
+      const states = ['Ezan Açık', '5sn Uyarı', 'Sessiz'];
+      document.querySelectorAll('.mob-vakit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const badge = btn.querySelector('.vakit-state');
+          if (!badge) return;
+          const idx = (states.indexOf(badge.textContent.trim()) + 1) % states.length;
+          const next = states[idx];
+          badge.textContent = next;
+          badge.className = next === 'Sessiz'
+            ? 'vakit-state font-label text-label-sm text-on-surface-variant'
+            : 'vakit-state font-label text-label-sm text-primary';
+        });
+      });
+      const cities = ['İstanbul, Kadıköy', 'Ankara, Çankaya', 'İzmir, Konak', 'Konya, Selçuklu'];
+      let cIdx = 0;
+      const locBtn = document.getElementById('mob-add-loc-btn');
+      const locEl = document.getElementById('mob-ezan-loc');
+      if (locBtn && locEl) {
+        locBtn.addEventListener('click', () => {
+          cIdx = (cIdx + 1) % cities.length;
+          locEl.textContent = cities[cIdx] + ' · Oto Güncelleme';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

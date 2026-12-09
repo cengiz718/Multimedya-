@@ -1,0 +1,15 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Badge</title><style>
+:root{--primary:#D4AF37;--on-primary:#241A00;--primary-container:#E9C349;--live:#FF5449;--on-live:#400010;--surface:#0D0E12;--surface-container:#1A1B22;--surface-container-high:#24252E;--on-surface:#FFFFFF;--on-surface-variant:#D0C5AF;--outline-variant:#363020;}
+body{background:var(--surface);color:var(--on-surface);font-family:"Raleway",system-ui,sans-serif;margin:24px;}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+</style>
+<style>
+.badge-numeric{font:500 12px/16px "JetBrains Mono",monospace;padding:2px 8px;border-radius:8px;background:var(--surface-container-high);color:var(--on-surface)}
+.badge-dot{display:inline-flex;align-items:center;gap:6px;font:600 11px/14px "Raleway",sans-serif;letter-spacing:.4px;text-transform:uppercase;padding:4px 10px;border-radius:9999px;background:var(--live);color:var(--on-live)}
+.badge-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--on-live)}
+</style></head><body>
+<!-- COMPONENT: badge-numeric -->
+<span class="badge-numeric">CH 04</span>
+<!-- COMPONENT: badge-dot -->
+<span class="badge-dot">CANLI</span>
+</body></html>

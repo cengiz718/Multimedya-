@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android Mobil Kur&#39;an-ı Kerim ve İlmihal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4AF37',
+        'on-primary': '#241A00',
+        'primary-container': '#E9C349',
+        'on-primary-container': '#241A00',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#1A1B20',
+        'secondary-container': '#E2E2E2',
+        'on-secondary-container': '#1A1C1C',
+        'live': '#FF5449',
+        'on-live': '#400010',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0D0E12',
+        'on-background': '#FFFFFF',
+        'surface': '#0D0E12',
+        'surface-dim': '#08090C',
+        'surface-bright': '#2F303A',
+        'surface-container-lowest': '#08090C',
+        'surface-container-low': '#14151B',
+        'surface-container': '#1A1B22',
+        'surface-container-high': '#24252E',
+        'surface-container-highest': '#2F303A',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#363020',
+        'inverse-surface': '#FFFFFF',
+        'inverse-on-surface': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'focus-shift': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'focus-shift': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-shift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Raleway:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Lateef:wght@400;700&amp;family=Noto+Naskh+Arabic:wght@400;600;700&amp;family=Bodoni+Moda:wght@600;700&amp;family=Scheherazade+New:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<link rel="stylesheet" href="../../../theme.css"/>
+<script src="../../../theme.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col bg-surface pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top App Bar (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin-mobile py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="font-display text-title-md">V</span>
+        </div>
+        <span class="font-display text-headline-md text-on-surface">Kur&#39;an &amp; Elif-Bâ</span>
+      </div>
+      <span class="font-mono text-mono-sm text-primary">kuran.diyanet.gov.tr</span>
+    </header>
+
+    <main class="px-page-margin-mobile pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Tilavet Player -->
+      <section aria-label="Tilavet oynatıcı" class="rounded-md bg-surface-container border border-primary p-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" aria-label="Tilaveti Oynat" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </button>
+          <div class="min-w-0">
+            <span class="font-label text-label-sm text-primary block">DİYANET SESLİ HATİM</span>
+            <span class="font-title text-title-md text-on-surface truncate block">Fâtiha Suresi (Sayfa 1)</span>
+          </div>
+        </div>
+        <span class="font-mono text-mono-sm text-on-surface-variant shrink-0">1.0x</span>
+      </section>
+
+      <!-- Diyanet Online Mushaf Okuma -->
+      <section aria-label="Diyanet Kur&#39;an Okuma" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-title-lg text-on-surface">Diyanet Online Mushaf</h1>
+        <p dir="rtl" class="font-display text-headline-md text-on-surface text-right" style="font-family: &#39;Amiri Quran&#39;, serif; line-height: 1.5;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ ﴿١﴾ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَم۪ينَ ﴿٢﴾</p>
+        <p class="font-body text-body-sm text-primary">1. Rahmân ve Rahîm olan Allah&#39;ın adıyla. 2. Hamd, âlemlerin Rabbi Allah&#39;a mahsustur.</p>
+      </section>
+
+      <!-- Okuma Ayarları (Tema, Yazı Boyutu, Satır Aralığı, Çoklu Font) -->
+      <section aria-label="Okuma Ayarları" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-on-surface">Okuma Ayarları</h2>
+          <span class="font-label text-label-sm text-primary">Sıfırla</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <span class="rounded bg-surface-container-low border border-outline-variant p-gutter-xs text-center font-label text-label-sm text-on-surface">Aydınlık</span>
+          <span class="rounded bg-surface-container-high border border-primary p-gutter-xs text-center font-label text-label-sm text-primary">Karanlık</span>
+          <span class="rounded bg-surface-container-low border border-outline-variant p-gutter-xs text-center font-label text-label-sm text-on-surface">Sepya</span>
+          <span class="rounded bg-surface-container-low border border-outline-variant p-gutter-xs text-center font-label text-label-sm text-on-surface">Klasik</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-xs flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Boyut</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">%100</span>
+          </div>
+          <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-xs flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Satır</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">1.3</span>
+          </div>
+        </div>
+        <select aria-label="Kuran Fontu" class="w-full rounded bg-surface-container-low border border-primary text-on-surface font-body text-body-sm px-gutter-sm py-gutter-xs">
+          <option>Amiri Quran (Diyanet Hat)</option>
+          <option>Scheherazade New (Amasya Abay)</option>
+          <option>Noto Naskh Arabic (Okunaklı)</option>
+          <option>Lateef (Geniş Elif-Bâ)</option>
+        </select>
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface">Ok ile kelime takibi göster</span>
+          <span class="font-label text-label-sm text-primary">Açık</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant text-center">Tasarım: Mehmet Cengiz Akdağ</span>
+      </section>
+    </main>
+
+    <!-- Persistent Mobile Bottom Navigation (Shell Parity) -->
+    <nav aria-label="Alt gezinme" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 items-center">
+      <a href="#home" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span><span class="font-label text-label-sm">Ana Sayfa</span></a>
+      <a href="#tv" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">live_tv</span><span class="font-label text-label-sm">Canlı</span></a>
+      <a href="#quran" class="flex flex-col items-center gap-0.5 text-primary py-gutter-xs"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span><span class="font-label text-label-sm">Kur&#39;an</span></a>
+      <a href="#edu" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span><span class="font-label text-label-sm">Eğitim</span></a>
+      <a href="#settings" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span class="font-label text-label-sm">Ayarlar</span></a>
+    </nav>
+  </div>
+
+
+</body></html>
