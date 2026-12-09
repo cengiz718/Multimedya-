@@ -24,6 +24,9 @@ jobs:
       - name: Android SDK kur
         uses: android-actions/setup-android@v3
 
+      - name: Android 34 platformunu kur
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
       - name: Web arayuzunu Android varliklarina kopyala
         shell: bash
         run: |
