@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
                     try (BufferedReader reader = new BufferedReader(
                             new InputStreamReader(connection.getInputStream(), "UTF-8"))) {
                         String line;
-                        while ((line = reader.readLine()) != null) body.append(line).append("\\n");
+                        while ((line = reader.readLine()) != null) body.append(line).append("\n");
                     }
                     final String payload = JSONObject.quote(body.toString());
                     new Handler(Looper.getMainLooper()).post(() ->
@@ -81,7 +81,7 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(new WebChromeClient());
         setContentView(web);
 
-        // Uygulama açıldığında dizin yerine doğrudan mobil canlı TV/radyo ekranı açılır.
+        // Uygulama doğrudan çalışan mobil TV/radyo arayüzüyle açılır.
         web.loadUrl("file:///android_asset/screens/mobile/canl_tv_ve_radyo/code.html");
     }
 
