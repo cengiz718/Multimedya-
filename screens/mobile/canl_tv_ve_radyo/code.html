@@ -155,6 +155,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
+
+<style>
+#iptv-tools{margin:12px 16px;padding:14px;background:#1a1b22;border:1px solid #6b5a22;border-radius:12px;color:#fff}
+#iptv-tools input{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;background:#0d0e12;color:#fff;border:1px solid #66572a;border-radius:8px}
+#iptv-tools button,#iptv-player button{padding:11px 14px;margin:4px 4px 4px 0;background:#d4af37;color:#211900;border:0;border-radius:8px;font-weight:700}
+#iptv-player{display:none;margin:12px 16px;background:#08090c;border:1px solid #6b5a22;border-radius:12px;overflow:hidden}
+#iptv-player video{display:block;width:100%;max-height:55vh;background:#000;aspect-ratio:16/9}
+#iptv-status{font-size:13px;color:#e9c349;padding:8px;overflow-wrap:anywhere}
+#iptv-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.iptv-channel{background:#24252e;color:#fff;border:1px solid #51472b;border-radius:8px;padding:12px;text-align:left;min-width:0;overflow-wrap:anywhere;touch-action:manipulation}
+</style>
+<section id="iptv-tools">
+ <strong>Yayın Listesi / M3U</strong>
+ <p style="font-size:12px;color:#d0c5af">Kendi M3U/M3U8 listenizi bağlantıdan veya cihazınızdan ekleyin. Örnek kanal kartlarında gerçek yayın adresi bulunmuyor.</p>
+ <input id="iptv-url" type="url" inputmode="url" placeholder="https://.../liste.m3u">
+ <button id="iptv-load-url" type="button">Bağlantıyı yükle</button>
+ <button id="iptv-load-file" type="button">Dosyadan yükle</button>
+ <input id="iptv-file" type="file" accept=".m3u,.m3u8,.txt" hidden>
+ <div id="iptv-status" role="status">Henüz yayın listesi eklenmedi.</div><div id="iptv-channels"></div>
+</section>
+<section id="iptv-player"><video id="iptv-video" controls playsinline webkit-playsinline preload="metadata"></video>
+ <div style="padding:10px;color:#fff;display:flex;justify-content:space-between;align-items:center"><strong id="iptv-now">Yayın seçilmedi</strong><button id="iptv-stop" type="button">Durdur</button></div>
+</section>
     <!-- Main Mobile Live Feed -->
     <main class="px-page-margin-mobile pt-gutter-sm flex flex-col gap-gutter-lg">
       <!-- Featured Live Channel Card -->
@@ -398,4 +421,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+(function(){
+ const el=id=>document.getElementById(id), video=el('iptv-video'), status=el('iptv-status'), channelsBox=el('iptv-channels');
+ let hls=null, channels=[];
+ function say(s){status.textContent=s;}
+ function parse(text){
+  const out=[];let pending=null;
+  text.replace(/^\uFEFF/,'').split(/\r?\n/).forEach(line=>{
+   line=line.trim();if(!line)return;
+   if(line.startsWith('#EXTINF')){const i=line.lastIndexOf(',');const meta=line.slice(0,i<0?line.length:i);pending={name:i>=0?line.slice(i+1).trim():'İsimsiz kanal',group:(meta.match(/group-title="([^"]*)"/i)||[])[1]||'Diğer'};}
+   else if(!line.startsWith('#')&&/^https?:\/\//i.test(line)){out.push({name:pending?.name||line,group:pending?.group||'Diğer',url:line});pending=null;}
+  });return out;
+ }
+ function stop(){if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();el('iptv-player').style.display='none';}
+ function play(c){
+  stop();el('iptv-player').style.display='block';el('iptv-now').textContent=c.name;el('iptv-player').scrollIntoView({behavior:'smooth',block:'start'});
+  if(/\.m3u8(?:$|[?#])/i.test(c.url)&&!video.canPlayType('application/vnd.apple.mpegurl')&&window.Hls&&Hls.isSupported()){
+   hls=new Hls({enableWorker:true});hls.loadSource(c.url);hls.attachMedia(video);
+   hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)say('Yayın hatası: '+d.details+' · Yayın sunucusunun erişim/CORS iznini kontrol edin.');});
+  }else video.src=c.url;
+  const p=video.play();if(p&&p.catch)p.catch(e=>say('Oynatma başlatılamadı: '+e.message+' · Oynat düğmesine dokunun veya başka kanal deneyin.'));
+  say('Bağlanıyor: '+c.name);
+ }
+ function show(text){
+  channels=parse(text);channelsBox.replaceChildren();
+  channels.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='iptv-channel';b.textContent=(i+1)+'. '+c.name+' · '+c.group;b.addEventListener('click',()=>play(c));channelsBox.appendChild(b);});
+  say(channels.length?channels.length+' kanal yüklendi. Bir kanala dokunun.':'Listede HTTP/HTTPS yayın adresi bulunamadı.');
+ }
+ el('iptv-load-url').addEventListener('click',()=>{
+  const url=el('iptv-url').value.trim();if(!/^https?:\/\//i.test(url)){say('Geçerli bir http/https M3U bağlantısı girin.');return;}
+  say('Liste indiriliyor…');
+  if(window.AndroidBridge&&AndroidBridge.loadPlaylist)AndroidBridge.loadPlaylist(url);
+  else fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text();}).then(show).catch(e=>say('Liste alınamadı: '+e.message+' · Dosyadan yüklemeyi deneyin.'));
+ });
+ el('iptv-load-file').addEventListener('click',()=>el('iptv-file').click());
+ el('iptv-file').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>show(String(reader.result||''));reader.onerror=()=>say('Dosya okunamadı.');reader.readAsText(f);});
+ el('iptv-stop').addEventListener('click',stop);
+ window.onNativePlaylist=show;
+ document.querySelectorAll('a[href^="#tv-"],a[href^="#radio-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();say('Bu örnek kartta gerçek yayın adresi yok. Üstten M3U/M3U8 listenizi yükleyin.');el('iptv-tools').scrollIntoView({behavior:'smooth'});}));
+})();
+</script>
 </body></html>
