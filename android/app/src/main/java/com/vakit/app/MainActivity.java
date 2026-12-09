@@ -1,6 +1,8 @@
 package com.vakit.app;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -10,6 +12,8 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient.FileChooserParams;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -20,6 +24,8 @@ import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private ValueCallback<Uri[]> filePickerCallback;
+    private static final int FILE_PICKER_REQUEST = 4102;
     private final ExecutorService network = Executors.newSingleThreadExecutor();
 
     private final class AndroidBridge {
@@ -64,7 +70,6 @@ public class MainActivity extends Activity {
                 View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
-
         web = new WebView(this);
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -78,11 +83,40 @@ public class MainActivity extends Activity {
         settings.setDisplayZoomControls(false);
         web.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
         web.setWebViewClient(new WebViewClient());
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                    FileChooserParams params) {
+                if (filePickerCallback != null) filePickerCallback.onReceiveValue(null);
+                filePickerCallback = callback;
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
+                try {
+                    startActivityForResult(Intent.createChooser(intent, "M3U yayın listesini seç"), FILE_PICKER_REQUEST);
+                    return true;
+                } catch (Exception ex) {
+                    filePickerCallback = null;
+                    return false;
+                }
+            }
+        });
         setContentView(web);
-
-        // Uygulama doğrudan çalışan mobil TV/radyo arayüzüyle açılır.
         web.loadUrl("file:///android_asset/screens/mobile/canl_tv_ve_radyo/code.html");
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == FILE_PICKER_REQUEST) {
+            if (filePickerCallback != null) {
+                Uri[] result = (resultCode == RESULT_OK && data != null && data.getData() != null)
+                        ? new Uri[]{data.getData()} : null;
+                filePickerCallback.onReceiveValue(result);
+                filePickerCallback = null;
+            }
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
     }
 
     @Override
