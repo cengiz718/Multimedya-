@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android TV Kur&#39;an-ı Kerim ve İlmihal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#FFB2B9',
+        'on-secondary': '#67001F',
+        'secondary-container': '#891933',
+        'on-secondary-container': '#FFDADC',
+        'live': '#FB7185',
+        'on-live': '#400010',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111316',
+        'on-background': '#E2E2E6',
+        'surface': '#111316',
+        'surface-dim': '#0C0E11',
+        'surface-bright': '#37393D',
+        'surface-container-lowest': '#0C0E11',
+        'surface-container-low': '#1A1C1F',
+        'surface-container': '#1E2023',
+        'surface-container-high': '#282A2D',
+        'surface-container-highest': '#333538',
+        'on-surface': '#E2E2E6',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#E2E2E6',
+        'inverse-on-surface': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'focus-shift': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'focus-shift': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-shift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Lateef:wght@400;700&amp;family=Noto+Naskh+Arabic:wght@400;600;700&amp;family=Outfit:wght@600;700&amp;family=Scheherazade+New:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Slim Left Rail (Shell Parity) -->
+    <aside aria-label="Ana menü" class="w-20 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center justify-between py-gutter-lg z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-gutter-lg">
+        <div class="w-11 h-11 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="font-display text-headline-md">V</span>
+        </div>
+        <nav class="flex flex-col items-center gap-gutter-sm" aria-label="İçerik kategorileri">
+          <button type="button" aria-label="Ana Sayfa" class="w-12 h-12 rounded text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span></button>
+          <button type="button" aria-label="Canlı TV" class="w-12 h-12 rounded text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">live_tv</span></button>
+          <button type="button" aria-label="Kur&#39;an-ı Kerim" class="w-12 h-12 rounded bg-surface-container-high text-primary flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span></button>
+          <button type="button" aria-label="Eğitim" class="w-12 h-12 rounded text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span></button>
+        </nav>
+      </div>
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <button type="button" aria-label="Ayarlar" class="w-12 h-12 rounded text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span></button>
+      </div>
+    </aside>
+
+    <!-- Main TV Diyanet Quran & Okuma Ayarları Content -->
+    <main class="flex-1 min-w-0 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-display text-headline-lg text-on-surface">Diyanet Kur&#39;an-ı Kerim ve Elif-Bâ</h1>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm">kuran.diyanet.gov.tr</span>
+        </div>
+        <span class="font-mono text-mono-sm text-primary tabular-nums">Sayfa 001 / 604 · Tasarım: Mehmet Cengiz Akdağ</span>
+      </header>
+
+      <!-- Diyanet Sesli Hatim / Tilavet Bar -->
+      <section aria-label="Diyanet sesli hatim oynatıcı" class="rounded-md bg-surface-container border border-primary p-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Tilaveti Oynat" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </button>
+          <div>
+            <span class="font-label text-label-sm text-primary block">DİYANET SESLİ HATİM · KELİME TAKİBİ</span>
+            <span class="font-title text-title-lg text-on-surface">Fâtiha Suresi (Sayfa 1) — İshak Danış</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-gutter-md py-gutter-xs rounded bg-surface-container-high font-label text-label-sm text-on-surface">Mushaf Görünümü</span>
+          <span class="px-gutter-md py-gutter-xs rounded bg-surface-container-high font-label text-label-sm text-primary">Ok İle Takip: Açık</span>
+        </div>
+      </section>
+
+      <!-- Two-Column Split: Mushaf Okuma (7 cols) + Okuma Ayarları & Elif-Bâ (5 cols) -->
+      <section class="grid grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Diyanet Online Kur'an Okuma -->
+        <div id="tv-mushaf-box" class="col-span-7 rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Diyanet Online Mushaf Okuma</h2>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">01 Fâtiha</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">02 Bakara</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">36 Yâsîn</span>
+            </div>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <p dir="rtl" class="quran-arabic font-display text-headline-lg text-on-surface text-right" style="font-family: &#39;Amiri Quran&#39;, serif; line-height: 1.5;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ ﴿١﴾ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَم۪ينَ ﴿٢﴾</p>
+            <p class="font-body text-body-md text-primary">1. Rahmân ve Rahîm olan Allah&#39;ın adıyla. 2. Hamd, âlemlerin Rabbi Allah&#39;a mahsustur.</p>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <p dir="rtl" class="quran-arabic font-display text-headline-lg text-on-surface text-right" style="font-family: &#39;Amiri Quran&#39;, serif; line-height: 1.5;">اَلرَّحْمٰنِ الرَّح۪يمِ ﴿٣﴾ مَالِكِ يَوْمِ الدّ۪ينِ ﴿٤﴾</p>
+            <p class="font-body text-body-md text-on-surface-variant">3. O, Rahmân&#39;dır, Rahîm&#39;dir. 4. Din (hesap) gününün sahibidir.</p>
+          </div>
+        </div>
+
+        <!-- Right: Okuma Ayarları (Tema, Yazı Boyutu, Satır Aralığı, Çoklu Font, Kelime Takibi) -->
+        <div class="col-span-5 rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Okuma Ayarları</h2>
+            <button id="tv-q-reset" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm hover:text-primary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+              <span>Sıfırla</span>
+            </button>
+          </div>
+
+          <!-- TEMA: Aydınlık / Karanlık / Sepya / Klasik -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">TEMA</span>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <button type="button" data-theme="light" class="q-theme-btn rounded bg-surface-container-low border border-outline-variant p-gutter-xs flex items-center justify-center gap-gutter-xs font-label text-label-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">light_mode</span>
+                <span>Aydınlık</span>
+              </button>
+              <button type="button" data-theme="dark" class="q-theme-btn rounded bg-surface-container-high border border-primary p-gutter-xs flex items-center justify-center gap-gutter-xs font-label text-label-sm text-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">dark_mode</span>
+                <span>Karanlık</span>
+              </button>
+              <button type="button" data-theme="sepia" class="q-theme-btn rounded bg-surface-container-low border border-outline-variant p-gutter-xs flex items-center justify-center gap-gutter-xs font-label text-label-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_cafe</span>
+                <span>Sepya</span>
+              </button>
+              <button type="button" data-theme="classic" class="q-theme-btn rounded bg-surface-container-low border border-outline-variant p-gutter-xs flex items-center justify-center gap-gutter-xs font-label text-label-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+                <span>Klasik</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- YAZI BOYUTU & SATIR ARALIĞI -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">YAZI BOYUTU</span>
+              <div class="flex items-center justify-between">
+                <button id="tv-fs-dec" type="button" class="w-7 h-7 rounded bg-surface-container-high text-on-surface font-label text-label-lg">−</button>
+                <span id="tv-fs-val" class="font-mono text-mono-sm text-primary tabular-nums">%100</span>
+                <button id="tv-fs-inc" type="button" class="w-7 h-7 rounded bg-surface-container-high text-on-surface font-label text-label-lg">+</button>
+              </div>
+            </div>
+            <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">SATIR ARALIĞI</span>
+              <div class="flex items-center justify-between">
+                <button id="tv-lh-dec" type="button" class="w-7 h-7 rounded bg-surface-container-high text-on-surface font-label text-label-lg">−</button>
+                <span id="tv-lh-val" class="font-mono text-mono-sm text-primary tabular-nums">1.5</span>
+                <button id="tv-lh-inc" type="button" class="w-7 h-7 rounded bg-surface-container-high text-on-surface font-label text-label-lg">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KURAN FONTU (Çoklu Font Desteği) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="tv-quran-font" class="font-label text-label-sm text-on-surface-variant">KURAN FONTU (ÇOKLU HAT DESTEĞİ)</label>
+            <select id="tv-quran-font" class="w-full rounded bg-surface-container-low border border-primary text-on-surface font-body text-body-sm px-gutter-sm py-gutter-xs">
+              <option value="&#39;Amiri Quran&#39;, serif">Amiri Quran (Diyanet / Klasik)</option>
+              <option value="&#39;Scheherazade New&#39;, serif">Scheherazade New (Amasya Abay Uyumlu)</option>
+              <option value="&#39;Noto Naskh Arabic&#39;, serif">Noto Naskh Arabic (Okunaklı Nesih)</option>
+              <option value="&#39;Lateef&#39;, serif">Lateef (Geniş Elif-Bâ Hat)</option>
+            </select>
+          </div>
+
+          <!-- OK İLE KELİME TAKİBİ GÖSTER -->
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="rounded border-primary bg-surface-container-low text-primary">
+            <span class="font-label text-label-sm text-on-surface">OK İLE KELİME TAKİBİ GÖSTER</span>
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      let fs = 100;
+      let lh = 1.5;
+      const arabicEls = document.querySelectorAll('.quran-arabic');
+      const fsVal = document.getElementById('tv-fs-val');
+      const lhVal = document.getElementById('tv-lh-val');
+      const fontSel = document.getElementById('tv-quran-font');
+
+      function applyType() {
+        arabicEls.forEach((el) => {
+          el.style.fontSize = (28 * (fs / 100)) + 'px';
+          el.style.lineHeight = String(lh);
+          if (fontSel) el.style.fontFamily = fontSel.value;
+        });
+        fsVal.textContent = '%' + fs;
+        lhVal.textContent = lh.toFixed(1);
+      }
+
+      document.getElementById('tv-fs-inc').addEventListener('click', () => { fs = Math.min(160, fs + 10); applyType(); });
+      document.getElementById('tv-fs-dec').addEventListener('click', () => { fs = Math.max(80, fs - 10); applyType(); });
+      document.getElementById('tv-lh-inc').addEventListener('click', () => { lh = Math.min(2.4, +(lh + 0.1).toFixed(1)); applyType(); });
+      document.getElementById('tv-lh-dec').addEventListener('click', () => { lh = Math.max(1.2, +(lh - 0.1).toFixed(1)); applyType(); });
+      if (fontSel) fontSel.addEventListener('change', applyType);
+      document.getElementById('tv-q-reset').addEventListener('click', () => {
+        fs = 100; lh = 1.5;
+        if (fontSel) fontSel.selectedIndex = 0;
+        applyType();
+      });
+    })();
+  </script>
+
+
+</body></html>

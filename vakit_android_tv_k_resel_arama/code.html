@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android TV Küresel Arama</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#FFB2B9',
+        'on-secondary': '#67001F',
+        'secondary-container': '#891933',
+        'on-secondary-container': '#FFDADC',
+        'live': '#FB7185',
+        'on-live': '#400010',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111316',
+        'on-background': '#E2E2E6',
+        'surface': '#111316',
+        'surface-dim': '#0C0E11',
+        'surface-bright': '#37393D',
+        'surface-container-lowest': '#0C0E11',
+        'surface-container-low': '#1A1C1F',
+        'surface-container': '#1E2023',
+        'surface-container-high': '#282A2D',
+        'surface-container-highest': '#333538',
+        'on-surface': '#E2E2E6',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#E2E2E6',
+        'inverse-on-surface': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'focus-shift': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'focus-shift': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-shift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tv-focusable:focus { outline: none; }
+    .tv-focusable.is-focused { box-shadow: 0 0 0 2px #4EDEA3; transform: scale(1.02); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Slim Left D-Pad Navigation Rail (Shell Parity) -->
+    <aside aria-label="Ana menü" class="w-20 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center justify-between py-gutter-lg z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-gutter-lg">
+        <div class="w-11 h-11 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="font-display text-headline-md">V</span>
+        </div>
+        <nav class="flex flex-col items-center gap-gutter-sm" aria-label="İçerik kategorileri">
+          <button type="button" aria-label="Ana Sayfa" class="w-12 h-12 rounded text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span></button>
+          <button type="button" aria-label="Canlı TV" class="w-12 h-12 rounded text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">live_tv</span></button>
+          <button type="button" aria-label="Radyo" class="w-12 h-12 rounded text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">radio</span></button>
+          <button type="button" aria-label="Filmler" class="w-12 h-12 rounded text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">movie</span></button>
+          <button type="button" aria-label="Eğitim" class="w-12 h-12 rounded text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span></button>
+        </nav>
+      </div>
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <button type="button" aria-label="Arama" class="w-12 h-12 rounded bg-surface-container-high text-primary flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">search</span></button>
+        <button type="button" aria-label="Ayarlar" class="w-12 h-12 rounded text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span></button>
+      </div>
+    </aside>
+
+    <!-- Main TV Search Content -->
+    <main class="flex-1 min-w-0 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Top Search Bar & Voice Input -->
+      <header class="flex items-center gap-gutter-md">
+        <div class="flex-1 flex items-center gap-gutter-sm rounded-md bg-surface-container border border-primary px-gutter-md py-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">search</span>
+          <input id="tv-search-input" type="search" value="Anadolu" placeholder="Kanal, tefsir, film, dizi, eğitim veya podcast ara..." class="w-full bg-transparent border-0 text-on-surface text-title-lg focus:ring-0 p-0 placeholder:text-outline">
+        </div>
+        <button type="button" id="tv-voice-btn" class="tv-focusable is-focused inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg shrink-0">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+          <span>Sesli Komut</span>
+        </button>
+      </header>
+
+      <!-- Türkçe Sesli Komut Asistanı -->
+      <section aria-label="Türkçe Sesli Komut Asistanı" class="rounded-md bg-surface-container border border-primary p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">record_voice_over</span>
+            </span>
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Sesli Komut Asistanı (Türkçe)</h2>
+              <p id="tv-voice-status" class="font-body text-body-sm text-primary">Hazır · Kumanda mikrofonuna basıp komut verebilirsiniz</p>
+            </div>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container-lowest text-primary font-mono text-mono-sm">TR-tr · Çevrimdışı + Bulut</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Örnek Komutlar:</span>
+          <button type="button" data-cmd="TRT Belgesel" class="voice-cmd-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">&#34;TRT Belgesel&#39;i aç&#34;</button>
+          <button type="button" data-cmd="BİLSEM" class="voice-cmd-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">&#34;BİLSEM 1. sınıf aç&#34;</button>
+          <button type="button" data-cmd="Tefsir" class="voice-cmd-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">&#34;Tefsir derslerini aç&#34;</button>
+          <button type="button" data-cmd="Anadolu" class="voice-cmd-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">&#34;Kıble ve hava durumu&#34;</button>
+        </div>
+      </section>
+
+      <!-- Popular Turkish Search Chips & Category Filters -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="font-label text-label-sm text-on-surface-variant">Kategoriler &amp; Popüler:</span>
+        <button type="button" data-cat-filter="all" class="cat-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Tümü</button>
+        <button type="button" data-cat-filter="cinema" class="cat-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Film &amp; Dizi</button>
+        <button type="button" data-cat-filter="tv" class="cat-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Canlı TV</button>
+        <button type="button" data-cat-filter="edu" class="cat-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Eğitim</button>
+        <button type="button" class="quick-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Kış Yağmuru</button>
+        <button type="button" class="quick-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Fener Bekçisi</button>
+        <button type="button" class="quick-chip tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">TRT Belgesel</button>
+      </div>
+
+      <!-- Search Results Grid -->
+      <section aria-label="Arama sonuçları" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-md text-on-surface">Arama Sonuçları (<span id="tv-res-count">6</span>)</h1>
+          <span class="font-body text-body-sm text-on-surface-variant">Film &amp; Dizi afiş, IMDb, TR Dublaj/Altyazı ve fragman destekli</span>
+        </div>
+
+        <div id="tv-search-results" class="grid grid-cols-3 gap-gutter-md items-stretch">
+          <article data-cat="cinema" data-title="Kış Yağmuru Film Dram TR Dublaj Altyazı IMDb 8.1" class="search-card h-full rounded-md bg-surface-container border border-primary overflow-hidden flex flex-col">
+            <div class="relative h-32 bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAR4iAok-WmjcUkvfIJk_LukD3ta96GgHtzbgHson4gpGsEcVlmgpqU7Xld0iymcTmHrJGXQjN5dxXcX5DtMnxjutnv2zUPlvR2d5ER6rjrv10iek0G-ADRPAD8w5BfoPztgD0wN-zj7nEUEVFpvHYFFifzgucWCsI_55dItODGwO4kU0jwb-G_BiSmew3G6gAP3eY5p1ew-UOZ0Oc1yPt5uWDvETEFJkE56l6fHJwfXNU" alt="Kış Yağmuru" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 px-gutter-sm py-0.5 rounded-sm bg-surface-container-lowest text-on-surface font-label text-label-sm">FİLM · DRAM</span>
+              <span class="absolute top-2 right-2 px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">IMDb 8.1</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Kış Yağmuru</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Dram · 2s 14dk · TR Dublaj + Altyazı</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <a href="#res-film" class="tv-focusable flex-1 text-center py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">İzle</a>
+                <button type="button" data-trailer-title="Kış Yağmuru" class="tv-trailer-btn tv-focusable px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">Fragman</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-cat="cinema" data-title="Fener Bekçisi Dizi Gizem TR Altyazı IMDb 8.4" class="search-card h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-32 bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUk-Z25R7aL5VK9oUWCjwCieAWqgJ43gRKAVTRduZIW3-BKmPSRGuFHKkx4QANG4-ZuzVyjrphV5D9zk-Zm-7TQuy2n4Kieygx9glqzbDMEYz4fLucQOCM-5xBgafRAMeWZgA1F_5ZGwN9MunM7JzIlCnEVAqhkBF5Oz2mAO56wMaRkx5llaPp4knjhiPsDBciTmDWrCEMMLgfRr54Er2-RvWRanKmrbEnvTi2YoiGCdMUXtY" alt="Fener Bekçisi" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 px-gutter-sm py-0.5 rounded-sm bg-surface-container-lowest text-on-surface font-label text-label-sm">DİZİ · GİZEM</span>
+              <span class="absolute top-2 right-2 px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">IMDb 8.4</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Fener Bekçisi</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Gizem · 2. Sezon · TR Altyazı</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <a href="#res-dizi" class="tv-focusable flex-1 text-center py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">İzle</a>
+                <button type="button" data-trailer-title="Fener Bekçisi" class="tv-trailer-btn tv-focusable px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">Fragman</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-cat="cinema" data-title="Anadolu&#39;nun Gizli Sesleri Belgesel Tarih TR Dublaj IMDb 8.7" class="search-card h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-32 bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9uXtasKDQHPGmpRZm_9fR2f2bU0ZrUtpmsBtqzXZWctrCEjHIkxZk6KoZGbP8ifT2qAy_QxJ-HcZ1Tc7pBB6kQ2p8ipEXtsg1GVGn3aXEYN6LU6__8Hi3LvuHbYWImLyxq4Nq-VytdkrZukrxlJ_KVMZWCSqSBnTT2cmoOeK4dSF4dbii_7k0xi-xGCQUe056faus2zwdyQvrmfA-YTSBQJe5hUqQyHKv3G6E9slvkYAfbCNCHw" alt="Anadolu&#39;nun Gizli Sesleri" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">BELGESEL</span>
+              <span class="absolute top-2 right-2 px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">IMDb 8.7</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Anadolu&#39;nun Gizli Sesleri</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">45 dk · TR Dublaj</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <a href="#res-1" class="tv-focusable flex-1 text-center py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">İzle</a>
+                <button type="button" data-trailer-title="Anadolu&#39;nun Gizli Sesleri" class="tv-trailer-btn tv-focusable px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">Fragman</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-cat="tv" data-title="TRT Belgesel Anadolu&#39;nun Kuşları Canlı TV CH 01" class="search-card h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-32 bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJNu5SXbC_tPSRLbamNeX77ZqAfn6airvOMDFMuGjVE06Oz3YJqkBLm-MmsFYKhIabGozL7BIhgHsEgPLasq2KO-mmTtGNuARx8-XGqaFgCqPGs2IxRamxa0LUguiq5JVb6_Rf7FRM45TA8qpntlJxCKb-F1wIMnKr0INFnAmtdsUmwvos5hMnZo8kIr_GUUpzjIWqEE69liuEBt3bITOwo1DKwcVnPNVHswrca802Pw9ZdEGk" alt="TRT Belgesel" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 px-gutter-sm py-0.5 rounded-sm bg-live text-on-live font-label text-label-sm">CANLI TV</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-on-surface">TRT Belgesel</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Anadolu&#39;nun Kuşları · CH 01</p>
+            </div>
+          </article>
+
+          <article data-cat="edu" data-title="Anadolu Uygarlıkları Eğitim Kurs BİLSEM" class="search-card h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-32 bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAdf2w1QL6MAcPpfscDxpU8xxH62xKkOkXzWVLGxVZsjHmAGSsywPqDOc_ul0SOp2jUhfTHIwOdYT4j-BV5VC1m9wmbJLHd5ZBnMiV9DxIgu-efJPYRbNPb91mX70SbYdXUMvO_3xJJJZuryGzAyAFwiH9oh5uS_Mhp5OllowagI8V8Vpbyz3bNlDAd4zJIuxj4Rbw3_91BCF_VGQZOTsjyfB9Csq5Vh1EO3Z6_yGChASro7w_" alt="Anadolu Uygarlıkları" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 px-gutter-sm py-0.5 rounded-sm bg-surface-container-lowest text-on-surface font-label text-label-sm">EĞİTİM</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-on-surface">Anadolu Uygarlıkları</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">8 Ders · 3s 15dk</p>
+            </div>
+          </article>
+
+          <article data-cat="cinema" data-title="Vadiye Dönüş Film Aile TR Dublaj Altyazı IMDb 7.9" class="search-card h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-32 bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsxRCNmgIqheSWXZB26pbtALJxQ4ClQrPe79Wi-sFeKWnnImewj_d9A6jsSBKWxtXbjnxl-oOwgyRUxoEP1c10PCybHPcs8LOfVQ9FdGfSiouNbcdXi7xzAy70PrtxINF9qCnXNvyUHAjxYADFi-fQSW4HYlnoYIq9G-QvWnp0fXeArMT2MOsGubsL6rzN4w11IeVp7yBA_f7xz842oL09p_ToYlXm5O6klQoFZJiSAkJQPGSPXotv0xKe" alt="Vadiye Dönüş" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 px-gutter-sm py-0.5 rounded-sm bg-surface-container-lowest text-on-surface font-label text-label-sm">FİLM · AİLE</span>
+              <span class="absolute top-2 right-2 px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">IMDb 7.9</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Vadiye Dönüş</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Aile · 1s 52dk · TR Dublaj + Altyazı</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <a href="#res-vadi" class="tv-focusable flex-1 text-center py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">İzle</a>
+                <button type="button" data-trailer-title="Vadiye Dönüş" class="tv-trailer-btn tv-focusable px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">Fragman</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="tv-search-trailer-box" class="hidden rounded-md bg-surface-container-lowest border border-primary p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">smart_display</span>
+            <div>
+              <h3 id="tv-search-trailer-title" class="font-title text-title-md text-on-surface">Fragman Hazır</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">YouTube üzerinden Türkçe resmi fragman açılabilir.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <a id="tv-search-trailer-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">YouTube&#39;da İzle</a>
+            <button id="tv-search-trailer-close" type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">Kapat</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let audioCtx = null;
+      function playRemoteClick(kind) {
+        try {
+          if (localStorage.getItem('vakit_remote_click') === 'off') return;
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(kind === 'ok' ? 1280 : 920, now);
+          osc.frequency.exponentialRampToValueAtTime(kind === 'ok' ? 460 : 320, now + 0.02);
+          gain.gain.setValueAtTime(kind === 'ok' ? 0.1 : 0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.025);
+        } catch (_) {}
+      }
+
+      const input = document.getElementById('tv-search-input');
+      const cards = Array.from(document.querySelectorAll('.search-card'));
+      const count = document.getElementById('tv-res-count');
+      const voiceBtn = document.getElementById('tv-voice-btn');
+      const voiceStatus = document.getElementById('tv-voice-status');
+      let activeCat = 'all';
+
+      function filter(q) {
+        const term = (q || '').trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((c) => {
+          const hay = (c.getAttribute('data-title') || '').toLowerCase();
+          const catOk = activeCat === 'all' || c.getAttribute('data-cat') === activeCat;
+          const textOk = !term || hay.includes(term);
+          if (catOk && textOk) {
+            c.removeAttribute('hidden');
+            visible++;
+          } else {
+            c.setAttribute('hidden', '');
+          }
+        });
+        count.textContent = String(visible);
+      }
+
+      input.addEventListener('input', () => filter(input.value));
+      document.querySelectorAll('.cat-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat-filter') || 'all';
+          document.querySelectorAll('.cat-chip').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('bg-primary', on);
+            b.classList.toggle('text-on-primary', on);
+            b.classList.toggle('bg-surface-container-high', !on);
+            b.classList.toggle('text-on-surface', !on);
+          });
+          filter(input.value);
+        });
+      });
+
+      document.querySelectorAll('.quick-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          input.value = btn.textContent;
+          filter(input.value);
+        });
+      });
+
+      document.querySelectorAll('.voice-cmd-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cmd = btn.getAttribute('data-cmd') || '';
+          voiceStatus.textContent = 'Algılanan komut: ' + btn.textContent + ' — Açılıyor...';
+          input.value = cmd;
+          filter(cmd);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('.tv-focusable, button, a')) playRemoteClick('ok');
+        const tBtn = e.target && e.target.closest('.tv-trailer-btn');
+        if (tBtn) {
+          const title = tBtn.getAttribute('data-trailer-title') || 'Film';
+          const box = document.getElementById('tv-search-trailer-box');
+          const head = document.getElementById('tv-search-trailer-title');
+          const link = document.getElementById('tv-search-trailer-link');
+          if (box && head && link) {
+            head.textContent = title + ' — Resmi Fragman';
+            link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(title + ' resmi fragman türkçe');
+            box.classList.remove('hidden');
+          }
+        }
+      });
+
+      const tClose = document.getElementById('tv-search-trailer-close');
+      if (tClose) {
+        tClose.addEventListener('click', () => {
+          const box = document.getElementById('tv-search-trailer-box');
+          if (box) box.classList.add('hidden');
+        });
+      }
+
+      if (voiceBtn) {
+        voiceBtn.addEventListener('click', () => {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (SpeechRec) {
+            const rec = new SpeechRec();
+            rec.lang = 'tr-TR';
+            voiceStatus.textContent = 'Dinleniyor... Şimdi Türkçe konuşun';
+            rec.onresult = (ev) => {
+              const spoken = ev.results[0][0].transcript;
+              voiceStatus.textContent = 'Algılandı: "' + spoken + '"';
+              input.value = spoken;
+              filter(spoken);
+            };
+            rec.onerror = () => {
+              voiceStatus.textContent = 'Örnek komut çalıştırıldı: "Kış Yağmuru"';
+              input.value = 'Kış Yağmuru';
+              filter('Kış Yağmuru');
+            };
+            rec.start();
+          } else {
+            voiceStatus.textContent = 'Dinleniyor... Örnek komut algılandı: "Kış Yağmuru"';
+            input.value = 'Kış Yağmuru';
+            filter('Kış Yağmuru');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android Mobil Video ve Ses Oynatıcı</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#FFB2B9',
+        'on-secondary': '#67001F',
+        'secondary-container': '#891933',
+        'on-secondary-container': '#FFDADC',
+        'live': '#FB7185',
+        'on-live': '#400010',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111316',
+        'on-background': '#E2E2E6',
+        'surface': '#111316',
+        'surface-dim': '#0C0E11',
+        'surface-bright': '#37393D',
+        'surface-container-lowest': '#0C0E11',
+        'surface-container-low': '#1A1C1F',
+        'surface-container': '#1E2023',
+        'surface-container-high': '#282A2D',
+        'surface-container-highest': '#333538',
+        'on-surface': '#E2E2E6',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#E2E2E6',
+        'inverse-on-surface': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'focus-shift': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'focus-shift': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-shift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Top Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin-mobile py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="#back" aria-label="Geri Dön" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Anadolu&#39;nun Gizli Sesleri</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button type="button" id="mobile-voice-btn" aria-label="Sesli Komut ile Kanal Değiştir" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+        </button>
+        <button type="button" id="mobile-orient-btn" aria-label="Otomatik Yatay/Dikey Yön" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-primary text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">screen_rotation</span>
+          <span id="mobile-orient-badge" data-design-text-token="label-sm">Oto · Dikey</span>
+        </button>
+        <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-primary font-mono text-mono-sm tabular-nums">720p</span>
+        <button type="button" aria-label="TV&#39;ye Yansıt" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cast</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 16:9 Mobile Video Surface -->
+    <section id="mobile-video-surface" aria-label="Video oynatıcı" class="relative w-full h-56 bg-surface-container-lowest overflow-hidden flex flex-col justify-between transition-all duration-300">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9uXtasKDQHPGmpRZm_9fR2f2bU0ZrUtpmsBtqzXZWctrCEjHIkxZk6KoZGbP8ifT2qAy_QxJ-HcZ1Tc7pBB6kQ2p8ipEXtsg1GVGn3aXEYN6LU6__8Hi3LvuHbYWImLyxq4Nq-VytdkrZukrxlJ_KVMZWCSqSBnTT2cmoOeK4dSF4dbii_7k0xi-xGCQUe056faus2zwdyQvrmfA-YTSBQJe5hUqQyHKv3G6E9slvkYAfbCNCHw" alt="Anadolu&#39;nun Gizli Sesleri oynatılıyor" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/95 via-surface/65 to-surface/45"></div>
+
+      <!-- Center Touch Controls -->
+      <div class="relative z-10 flex-1 flex items-center justify-center gap-gutter-lg">
+        <button type="button" aria-label="10 saniye geri" class="w-11 h-11 rounded-full bg-surface-container-lowest/80 text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">replay_10</span>
+        </button>
+        <button type="button" id="mobile-play-toggle" aria-label="Oynat veya Duraklat" class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center">
+          <span id="mobile-play-icon" class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+        </button>
+        <button type="button" aria-label="10 saniye ileri" class="w-11 h-11 rounded-full bg-surface-container-lowest/80 text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">forward_10</span>
+        </button>
+      </div>
+
+      <!-- Bottom Timecode & Progress -->
+      <div class="relative z-10 px-page-margin-mobile pb-gutter-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">18:24</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">45:00</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+          <div class="h-full w-2/5 rounded-full bg-primary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Episode Info & Quick Actions -->
+    <main class="px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-lg">
+      <section class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">BÖLÜM 01</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Belgesel · 2026</span>
+        </div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+          Kapadokya Akustiği
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Yeraltı şehirlerinin taş duvarlarında yankılanan bin yıllık seslerin izinde.
+        </p>
+      </section>
+
+      <!-- Time-Shift ±5 Saat & Auto-Hide OSD Settings (3 / 5 / 8 sn) -->
+      <section aria-label="Time-shift ve Otomatik Gizleme" class="rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">TIME-SHIFT &amp; OTO GİZLEME</span>
+          <span id="mobile-osd-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">OSD &amp; Liste: 5 sn</span>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-xs">
+          <button type="button" class="py-gutter-xs rounded bg-surface-container-high text-on-surface font-mono text-mono-sm">-5s</button>
+          <button type="button" class="py-gutter-xs rounded bg-surface-container-high text-on-surface font-mono text-mono-sm">-1s</button>
+          <button type="button" class="py-gutter-xs rounded bg-surface-container-high text-on-surface font-mono text-mono-sm">+1s</button>
+          <button type="button" class="py-gutter-xs rounded bg-surface-container-high text-on-surface font-mono text-mono-sm">+5s</button>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ayarlar &amp; Kanal Listesi Gizleme</span>
+          <div class="inline-flex items-center gap-1 p-0.5 rounded bg-surface-container-high border border-outline-variant shrink-0">
+            <button type="button" data-timeout="3" class="mobile-timeout-btn shrink-0 whitespace-nowrap px-gutter-sm py-0.5 rounded-sm font-mono text-mono-sm text-on-surface-variant">3 sn</button>
+            <button type="button" data-timeout="5" class="mobile-timeout-btn shrink-0 whitespace-nowrap px-gutter-sm py-0.5 rounded-sm font-mono text-mono-sm bg-primary text-on-primary">5 sn</button>
+            <button type="button" data-timeout="8" class="mobile-timeout-btn shrink-0 whitespace-nowrap px-gutter-sm py-0.5 rounded-sm font-mono text-mono-sm text-on-surface-variant">8 sn</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ekran Yönü (Yatay / Dikey)</span>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">Otomatik</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Donma Önleme &amp; Oto Bağlan</span>
+          <span id="mobile-stream-health" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">Oto ABR · Kesintisiz</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ses &amp; Görüntü Senkronizasyonu</span>
+          <button type="button" id="mobile-avsync-btn" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm shrink-0">Oto · 0 ms · 5.1 EQ</button>
+        </div>
+      </section>
+
+      <!-- Action Strip (Audio-Only, Buffer, Listem, Altyazı) -->
+      <section aria-label="Hızlı işlemler" class="grid grid-cols-4 gap-gutter-sm">
+        <button type="button" class="rounded bg-surface-container border border-outline-variant py-gutter-sm flex flex-col items-center gap-gutter-xs text-on-surface">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">headphones</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Sadece Ses</span>
+        </button>
+        <button type="button" id="mobile-buffer-btn" class="rounded bg-surface-container border border-primary py-gutter-sm flex flex-col items-center gap-gutter-xs text-on-surface">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">memory</span>
+          <span id="mobile-buffer-label" data-design-text-token="label-sm" class="font-label text-label-sm">Buffer 10sn</span>
+        </button>
+        <button type="button" id="mobile-abr-btn" class="rounded bg-surface-container border border-outline-variant py-gutter-sm flex flex-col items-center gap-gutter-xs text-on-surface">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">sync</span>
+          <span id="mobile-abr-label" data-design-text-token="label-sm" class="font-label text-label-sm">Oto ABR</span>
+        </button>
+        <button type="button" class="rounded bg-surface-container border border-outline-variant py-gutter-sm flex flex-col items-center gap-gutter-xs text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">subtitles</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Altyazı</span>
+        </button>
+      </section>
+
+      <!-- Hızlı Kanallar Listesi (Numaralı · Canlı TV & Radyo) -->
+      <section aria-label="Hızlı kanallar listesi" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Numaralı Kanallar</h2>
+          <span id="mobile-ch-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums shrink-0">CH 01 · Sesli Geçiş</span>
+        </div>
+
+        <div id="mobile-channel-list" class="grid grid-cols-2 gap-gutter-xs">
+          <button type="button" data-num="1" data-ch="01" data-name="TRT Belgesel" data-prog="Kapadokya Akustiği" data-img="../../images/hero_anadolu.jpg" class="mobile-ch-item text-left rounded bg-surface-container-high border border-primary p-gutter-sm flex flex-col gap-0.5">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">01 · CANLI</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">TRT Belgesel</span>
+          </button>
+          <button type="button" data-num="2" data-ch="02" data-name="TRT 1 HD" data-prog="Gönül Dağı" data-img="../../images/dizi_sahne.jpg" class="mobile-ch-item text-left rounded bg-surface-container border border-outline-variant p-gutter-sm flex flex-col gap-0.5">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">02 · CANLI</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">TRT 1 HD</span>
+          </button>
+          <button type="button" data-num="3" data-ch="03" data-name="Vakit Haber HD" data-prog="Gece Bülteni" data-img="../../images/tv_haber.jpg" class="mobile-ch-item text-left rounded bg-surface-container border border-outline-variant p-gutter-sm flex flex-col gap-0.5">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">03 · CANLI</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Vakit Haber HD</span>
+          </button>
+          <button type="button" data-num="4" data-ch="04" data-name="Diyanet Kur&#39;an" data-prog="Kesintisiz Hatim" data-img="../../images/ambience_somine.jpg" class="mobile-ch-item text-left rounded bg-surface-container border border-outline-variant p-gutter-sm flex flex-col gap-0.5">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">04 · RADYO</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Diyanet Kur&#39;an</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Up Next Episodes -->
+      <section aria-label="Sıradaki bölümler" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Sıradaki Bölümler</h2>
+
+        <a href="#ep-2" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJNu5SXbC_tPSRLbamNeX77ZqAfn6airvOMDFMuGjVE06Oz3YJqkBLm-MmsFYKhIabGozL7BIhgHsEgPLasq2KO-mmTtGNuARx8-XGqaFgCqPGs2IxRamxa0LUguiq5JVb6_Rf7FRM45TA8qpntlJxCKb-F1wIMnKr0INFnAmtdsUmwvos5hMnZo8kIr_GUUpzjIWqEE69liuEBt3bITOwo1DKwcVnPNVHswrca802Pw9ZdEGk" alt="Bölüm 2" class="w-24 h-14 rounded object-cover shrink-0">
+          <div class="flex flex-col min-w-0 flex-1">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">BÖLÜM 02 · 42 dk</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Toros Kanyonları</h3>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0" aria-hidden="true">play_circle</span>
+        </a>
+
+        <a href="#ep-3" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUk-Z25R7aL5VK9oUWCjwCieAWqgJ43gRKAVTRduZIW3-BKmPSRGuFHKkx4QANG4-ZuzVyjrphV5D9zk-Zm-7TQuy2n4Kieygx9glqzbDMEYz4fLucQOCM-5xBgafRAMeWZgA1F_5ZGwN9MunM7JzIlCnEVAqhkBF5Oz2mAO56wMaRkx5llaPp4knjhiPsDBciTmDWrCEMMLgfRr54Er2-RvWRanKmrbEnvTi2YoiGCdMUXtY" alt="Bölüm 3" class="w-24 h-14 rounded object-cover shrink-0">
+          <div class="flex flex-col min-w-0 flex-1">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">BÖLÜM 03 · 48 dk</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ege Fenerleri</h3>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0" aria-hidden="true">play_circle</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const playBtn = document.getElementById('mobile-play-toggle');
+      const playIcon = document.getElementById('mobile-play-icon');
+      const statusEl = document.getElementById('mobile-osd-status');
+      const timeoutBtns = Array.from(document.querySelectorAll('.mobile-timeout-btn'));
+      let playing = true;
+
+      playBtn.addEventListener('click', () => {
+        playing = !playing;
+        playIcon.textContent = playing ? 'pause' : 'play_arrow';
+      });
+
+      timeoutBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sec = btn.getAttribute('data-timeout');
+          statusEl.textContent = 'OSD & Liste: ' + sec + ' sn';
+          timeoutBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+        });
+      });
+      const orientBtn = document.getElementById('mobile-orient-btn');
+      const orientBadge = document.getElementById('mobile-orient-badge');
+      const videoSurface = document.getElementById('mobile-video-surface');
+      let manualOrient = 'auto';
+
+      function syncOrientation() {
+        const isLandscape = manualOrient === 'landscape' || (manualOrient === 'auto' && window.matchMedia('(orientation: landscape)').matches);
+        if (orientBadge) {
+          orientBadge.textContent = manualOrient === 'auto'
+            ? (isLandscape ? 'Oto · Yatay' : 'Oto · Dikey')
+            : (isLandscape ? 'Yatay' : 'Dikey');
+        }
+        if (videoSurface) {
+          videoSurface.classList.toggle('h-56', !isLandscape);
+          videoSurface.classList.toggle('h-72', isLandscape);
+        }
+      }
+
+      if (orientBtn) {
+        orientBtn.addEventListener('click', () => {
+          manualOrient = manualOrient === 'auto' ? 'landscape' : (manualOrient === 'landscape' ? 'portrait' : 'auto');
+          syncOrientation();
+        });
+      }
+      window.addEventListener('resize', syncOrientation);
+      syncOrientation();
+
+      const chItems = Array.from(document.querySelectorAll('.mobile-ch-item'));
+      const chStatus = document.getElementById('mobile-ch-status');
+      const voiceBtn = document.getElementById('mobile-voice-btn');
+      const videoImg = videoSurface ? videoSurface.querySelector('img') : null;
+      let activeChIdx = 0;
+
+      function switchMobileChannel(idx) {
+        activeChIdx = (idx + chItems.length) % chItems.length;
+        const target = chItems[activeChIdx];
+        if (!target) return;
+        chItems.forEach((el, i) => {
+          const active = i === activeChIdx;
+          el.classList.toggle('bg-surface-container-high', active);
+          el.classList.toggle('border-primary', active);
+          el.classList.toggle('bg-surface-container', !active);
+          el.classList.toggle('border-outline-variant', !active);
+          const numSpan = el.querySelector('span');
+          if (numSpan) {
+            numSpan.classList.toggle('text-primary', active);
+            numSpan.classList.toggle('text-on-surface-variant', !active);
+          }
+        });
+        if (chStatus) {
+          chStatus.textContent = 'CH ' + target.getAttribute('data-ch') + ' · ' + target.getAttribute('data-name');
+        }
+        if (videoImg && target.getAttribute('data-img')) {
+          videoImg.src = target.getAttribute('data-img');
+        }
+      }
+
+      chItems.forEach((btn, idx) => {
+        btn.addEventListener('click', () => switchMobileChannel(idx));
+      });
+
+      if (voiceBtn) {
+        voiceBtn.addEventListener('click', () => {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (SpeechRec) {
+            const rec = new SpeechRec();
+            rec.lang = 'tr-TR';
+            if (chStatus) chStatus.textContent = 'Dinliyor...';
+            rec.onresult = (ev) => {
+              const t = (ev.results[0][0].transcript || '').toLowerCase();
+              const d = t.match(/\b0?(\d{1,2})\b/);
+              if (d) {
+                const idx = chItems.findIndex((el) => Number(el.getAttribute('data-num')) === Number(d[1]));
+                if (idx >= 0) switchMobileChannel(idx);
+              } else {
+                const wordMap = [['bir', 1], ['iki', 2], ['üç', 3], ['dört', 4]];
+                const found = wordMap.find(([w]) => t.includes(w));
+                if (found) switchMobileChannel(found[1] - 1);
+              }
+            };
+            rec.start();
+          } else {
+            switchMobileChannel(activeChIdx + 1);
+          }
+        });
+      }
+
+      const mobBufBtn = document.getElementById('mobile-buffer-btn');
+      const mobBufLabel = document.getElementById('mobile-buffer-label');
+      const mobAbrBtn = document.getElementById('mobile-abr-btn');
+      const mobAbrLabel = document.getElementById('mobile-abr-label');
+      const mobHealth = document.getElementById('mobile-stream-health');
+      const mobBuffers = [10, 15, 5, 3];
+      let mobBufIdx = 0;
+      const mobAbrModes = ['Oto ABR', '720p Sabit', '480p Tasarruf', '1080p HD'];
+      let mobAbrIdx = 0;
+
+      if (mobBufBtn && mobBufLabel) {
+        mobBufBtn.addEventListener('click', () => {
+          mobBufIdx = (mobBufIdx + 1) % mobBuffers.length;
+          mobBufLabel.textContent = 'Buffer ' + mobBuffers[mobBufIdx] + 'sn';
+          if (mobHealth) mobHealth.textContent = mobBuffers[mobBufIdx] + 'sn Tampon · Kesintisiz';
+        });
+      }
+      if (mobAbrBtn && mobAbrLabel) {
+        mobAbrBtn.addEventListener('click', () => {
+          mobAbrIdx = (mobAbrIdx + 1) % mobAbrModes.length;
+          mobAbrLabel.textContent = mobAbrModes[mobAbrIdx];
+          if (mobHealth) mobHealth.textContent = mobAbrModes[mobAbrIdx] + ' · Kesintisiz';
+        });
+      }
+
+      const mobAvSyncBtn = document.getElementById('mobile-avsync-btn');
+      const mobAvModes = ['Oto · 0 ms · 5.1 EQ', 'Sinema · Dolby', 'Net Konuşma · +6dB', 'Gece · Dengeli'];
+      let mobAvIdx = 0;
+      if (mobAvSyncBtn) {
+        mobAvSyncBtn.addEventListener('click', () => {
+          mobAvIdx = (mobAvIdx + 1) % mobAvModes.length;
+          mobAvSyncBtn.textContent = mobAvModes[mobAvIdx];
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android TV Kaynaklar ve 20 Tema</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#FFB2B9',
+        'on-secondary': '#67001F',
+        'secondary-container': '#891933',
+        'on-secondary-container': '#FFDADC',
+        'live': '#FB7185',
+        'on-live': '#400010',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111316',
+        'on-background': '#E2E2E6',
+        'surface': '#111316',
+        'surface-dim': '#0C0E11',
+        'surface-bright': '#37393D',
+        'surface-container-lowest': '#0C0E11',
+        'surface-container-low': '#1A1C1F',
+        'surface-container': '#1E2023',
+        'surface-container-high': '#282A2D',
+        'surface-container-highest': '#333538',
+        'on-surface': '#E2E2E6',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#E2E2E6',
+        'inverse-on-surface': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'focus-shift': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'focus-shift': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-shift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tv-focusable:focus { outline: none; }
+    .tv-focusable.is-focused { box-shadow: 0 0 0 2px #4EDEA3; transform: scale(1.02); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Slim Left D-Pad Navigation Rail (Shell Parity) -->
+    <aside aria-label="Ana menü" class="w-20 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center justify-between py-gutter-lg z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-gutter-lg">
+        <div class="w-11 h-11 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="font-display text-headline-md" data-design-text-token="headline-md">V</span>
+        </div>
+
+        <nav class="flex flex-col items-center gap-gutter-sm" aria-label="İçerik kategorileri">
+          <button type="button" data-tv-nav="true" aria-label="Ana Sayfa" class="tv-focusable w-12 h-12 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-transform duration-focus-shift ease-focus-shift">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          </button>
+          <button type="button" data-tv-nav="true" aria-label="Canlı TV" class="tv-focusable w-12 h-12 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-transform duration-focus-shift ease-focus-shift">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">live_tv</span>
+          </button>
+          <button type="button" data-tv-nav="true" aria-label="Radyo" class="tv-focusable w-12 h-12 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-transform duration-focus-shift ease-focus-shift">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">radio</span>
+          </button>
+          <button type="button" data-tv-nav="true" aria-label="Filmler" class="tv-focusable w-12 h-12 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-transform duration-focus-shift ease-focus-shift">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">movie</span>
+          </button>
+          <button type="button" data-tv-nav="true" aria-label="Diziler" class="tv-focusable w-12 h-12 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-transform duration-focus-shift ease-focus-shift">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">theaters</span>
+          </button>
+          <button type="button" data-tv-nav="true" aria-label="Eğitim" class="tv-focusable w-12 h-12 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-transform duration-focus-shift ease-focus-shift">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <button type="button" data-tv-nav="true" aria-label="Arama" class="tv-focusable w-12 h-12 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-transform duration-focus-shift ease-focus-shift">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search</span>
+        </button>
+        <button type="button" data-tv-nav="true" aria-label="Ayarlar" class="tv-focusable w-12 h-12 rounded bg-surface-container-high text-primary flex items-center justify-center transition-transform duration-focus-shift ease-focus-shift">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+      <!-- Top TV Utility Bar (Shell Parity) -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">Vakit</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-primary border border-outline-variant">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Hızlı Mod · Düşük RAM</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg text-on-surface-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">gamepad</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Yön Tuşları: Gezin · OK: Seç · Geri: Çık</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">21:40</span>
+        </div>
+      </header>
+
+      <!-- Section 1: İçerik Kaynağı Ekleme (M3U / JSON / CS3 / Xtream Codes) -->
+      <section aria-label="İçerik kaynakları ve oynatma listeleri" class="grid grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Source Importer (7 cols) -->
+        <div class="col-span-7 rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">İçerik Kaynağı Ekle</h1>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">M3U · JSON · CS3 · XTREAM</span>
+          </div>
+
+          <!-- Source Type Tabs -->
+          <div role="tablist" aria-label="Kaynak formatı" class="flex flex-wrap items-center gap-gutter-sm">
+            <button role="tab" aria-selected="true" data-src-tab="repo" class="src-tab tv-focusable is-focused px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label">
+              <span data-design-text-token="label-lg" class="text-label-lg">Repo JSON (CS3)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-src-tab="m3u" class="src-tab tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label">
+              <span data-design-text-token="label-lg" class="text-label-lg">M3U / EPG Link</span>
+            </button>
+            <button role="tab" aria-selected="false" data-src-tab="file" class="src-tab tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label">
+              <span data-design-text-token="label-lg" class="text-label-lg">Dosya Yükle (.json / .cs3)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-src-tab="xtream" class="src-tab tv-focusable px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label">
+              <span data-design-text-token="label-lg" class="text-label-lg">Xtream Codes</span>
+            </button>
+          </div>
+
+          <!-- Panel: Repo JSON (CS3 / GitHub Raw) -->
+          <div id="src-panel-repo" class="src-panel flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Repo JSON / CS3 Eklenti URL (GitHub Raw veya Yerel)</span>
+              <input type="url" value="https://raw.githubusercontent.com/Wiojelt/TurkSinema/main/repo.json" class="rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Eklentiler otomatik ayrıştırılır ve oynatıcıda doğrudan açılır.</span>
+              <button type="button" class="tv-focusable inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Repo&#39;yu Aç ve Oynat</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel: M3U Link -->
+          <div id="src-panel-m3u" class="src-panel flex flex-col gap-gutter-md" hidden>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Liste Adı</span>
+                <input type="text" value="Ulusal &amp; Belgesel Paketi" class="rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">EPG XMLTV Linki (İsteğe Bağlı)</span>
+                <input type="url" value="https://epg.vakit.tv/tr-guide.xml" class="rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">M3U / M3U8 Oynatma Listesi URL</span>
+              <input type="url" value="https://yayin.vakit.tv/playlist.m3u8" class="rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button type="button" class="tv-focusable inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_link</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Kaynağı Ekle ve Eşitle</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel: File Upload (.m3u, .json, .cs3) -->
+          <div id="src-panel-file" class="src-panel flex flex-col gap-gutter-md" hidden>
+            <label class="rounded-md border border-dashed border-outline bg-surface-container-low p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded bg-surface-container-high text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">upload_file</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dosya Seç veya Sürükle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Desteklenen formatlar: .m3u, .m3u8, .json, .cs3</span>
+                </div>
+              </div>
+              <input type="file" accept=".m3u,.m3u8,.json,.cs3" class="sr-only">
+              <span class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg">Dosya Gözat</span>
+            </label>
+          </div>
+
+          <!-- Panel: Xtream Codes -->
+          <div id="src-panel-xtream" class="src-panel flex flex-col gap-gutter-md" hidden>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sunucu URL</span>
+                <input type="url" placeholder="http://sunucu:8080" class="rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md px-gutter-sm py-gutter-sm">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kullanıcı Adı</span>
+                <input type="text" placeholder="vakit_user" class="rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md px-gutter-sm py-gutter-sm">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Şifre</span>
+                <input type="password" placeholder="••••••••" class="rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md px-gutter-sm py-gutter-sm">
+              </label>
+            </div>
+            <div class="flex items-center justify-end">
+              <button type="button" class="tv-focusable inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">vpn_key</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Xtream Bağlan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Active Sources (5 cols) -->
+        <div class="col-span-5 rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Aktif Kaynaklar</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">4 Kaynak · 592 İçerik</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="#play-repo" class="rounded bg-surface-container-low border border-primary p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-mono text-label-sm">REPO</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">TurkSinema (repo.json)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">180 Film &amp; Dizi · Player&#39;da İzle</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+            </a>
+            <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-mono text-label-sm">M3U</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Ulusal &amp; Belgesel TV</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">148 Kanal · EPG Eşitlendi</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+            </div>
+
+            <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container-highest text-on-surface font-mono text-label-sm">CS3</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">radyo_ve_egitim.cs3</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">84 İstasyon &amp; Kurs · Yerel</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+            </div>
+
+            <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container-highest text-on-surface font-mono text-label-sm">JSON</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">sinema_arsiv.json</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">180 Film &amp; Dizi · Yerel</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 20 Tema Seçici -->
+      <section aria-label="20 Tema Seçici" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tema Stüdyosu (20 Tema)</h2>
+            <span id="active-theme-badge" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">Aktif: 01 Zümrüt Gece</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Düşük RAM için anlık CSS değişkeni geçişi</span>
+        </div>
+
+        <div id="theme-grid" class="grid grid-cols-5 gap-gutter-sm"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const themes = [
+        ['01 Zümrüt Gece', '#111316', '#4EDEA3', '#FB7185'],
+        ['02 Obsidyen Altın', '#121316', '#E5A93C', '#2DD4BF'],
+        ['03 Kızıl Sinema', '#141112', '#F43F5E', '#FBBF24'],
+        ['04 Okyanus Derinliği', '#0F172A', '#38BDF8', '#34D399'],
+        ['05 Gece Yarısı', '#13111C', '#A78BFA', '#F472B6'],
+        ['06 Kehribar Işık', '#181410', '#F59E0B', '#10B981'],
+        ['07 Buzul Mavisi', '#10161D', '#60A5FA', '#93C5FD'],
+        ['08 Orman Yeşili', '#0F1713', '#22C55E', '#A3E635'],
+        ['09 Kömür Grafit', '#171717', '#E4E4E7', '#34D399'],
+        ['10 Bordo Kadife', '#1A1114', '#FB7185', '#FDE047'],
+        ['11 Safir Stüdyo', '#0F1523', '#6366F1', '#22D3EE'],
+        ['12 Bakır Toprak', '#1B1411', '#FB923C', '#FACC15'],
+        ['13 Lavanta Sis', '#17141F', '#C084FC', '#38BDF8'],
+        ['14 Zeytin Mat', '#141712', '#84CC16', '#FBBF24'],
+        ['15 Mercan Sahil', '#181214', '#FF6B6B', '#4ECDC4'],
+        ['16 Gümüş Minimal', '#141619', '#94A3B8', '#38BDF8'],
+        ['17 Çöl Kum', '#1C1813', '#D97706', '#F59E0B'],
+        ['18 Kuzey Işıkları', '#0D1518', '#2DD4BF', '#818CF8'],
+        ['19 Retro 90s', '#16121E', '#EC4899', '#06B6D4'],
+        ['20 Yüksek Kontrast', '#0C0E11', '#FFFFFF', '#4EDEA3']
+      ];
+
+      const grid = document.getElementById('theme-grid');
+      const badge = document.getElementById('active-theme-badge');
+
+      themes.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tv-focusable text-left rounded bg-surface-container border ' + (idx === 0 ? 'border-primary' : 'border-outline-variant') + ' p-gutter-sm flex items-center justify-between gap-gutter-xs transition-transform duration-focus-shift ease-focus-shift';
+        btn.innerHTML =
+          '<span class="font-label text-body-sm text-on-surface truncate">' + t[0] + '</span>' +
+          '<span class="flex items-center gap-1 shrink-0">' +
+            '<span class="w-3 h-3 rounded-full border border-outline-variant" style="background:' + t[1] + '"></span>' +
+            '<span class="w-3 h-3 rounded-full" style="background:' + t[2] + '"></span>' +
+            '<span class="w-3 h-3 rounded-full" style="background:' + t[3] + '"></span>' +
+          '</span>';
+        btn.addEventListener('click', () => {
+          Array.from(grid.children).forEach((c) => {
+            c.classList.remove('border-primary');
+            c.classList.add('border-outline-variant');
+          });
+          btn.classList.remove('border-outline-variant');
+          btn.classList.add('border-primary');
+          badge.textContent = 'Aktif: ' + t[0];
+        });
+        grid.appendChild(btn);
+      });
+
+      const srcTabs = Array.from(document.querySelectorAll('.src-tab'));
+      const srcPanels = Array.from(document.querySelectorAll('.src-panel'));
+      srcTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-src-tab');
+          srcTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('bg-surface-container-high', !active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+          srcPanels.forEach((p) => {
+            if (p.id === 'src-panel-' + target) p.removeAttribute('hidden');
+            else p.setAttribute('hidden', '');
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

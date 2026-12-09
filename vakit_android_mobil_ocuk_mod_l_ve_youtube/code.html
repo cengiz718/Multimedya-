@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android Mobil Çocuk Modülü ve YouTube</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#FFB2B9',
+        'on-secondary': '#67001F',
+        'secondary-container': '#891933',
+        'on-secondary-container': '#FFDADC',
+        'live': '#FB7185',
+        'on-live': '#400010',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111316',
+        'on-background': '#E2E2E6',
+        'surface': '#111316',
+        'surface-dim': '#0C0E11',
+        'surface-bright': '#37393D',
+        'surface-container-lowest': '#0C0E11',
+        'surface-container-low': '#1A1C1F',
+        'surface-container': '#1E2023',
+        'surface-container-high': '#282A2D',
+        'surface-container-highest': '#333538',
+        'on-surface': '#E2E2E6',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#E2E2E6',
+        'inverse-on-surface': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'focus-shift': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'focus-shift': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-shift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col bg-surface pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top App Bar (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin-mobile py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="font-display text-title-md" data-design-text-token="title-md">V</span>
+        </div>
+        <span class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">Vakit · Çocuk</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="TV&#39;ye Yansıt" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cast</span>
+        </button>
+        <button type="button" aria-label="İçerik Ara" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Kids Category Tabs -->
+    <div class="px-page-margin-mobile py-gutter-sm overflow-x-auto no-scrollbar" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+      <div role="tablist" aria-label="Çocuk modülü kategorileri" class="flex items-center gap-gutter-sm w-max">
+        <button role="tab" aria-selected="true" data-filter="all" class="mob-kids-tab px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label">
+          <span data-design-text-token="label-lg" class="text-label-lg">Tümü</span>
+        </button>
+        <button role="tab" aria-selected="false" data-filter="preschool" class="mob-kids-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label">
+          <span data-design-text-token="label-lg" class="text-label-lg">Okul Öncesi</span>
+        </button>
+        <button role="tab" aria-selected="false" data-filter="primary" class="mob-kids-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label">
+          <span data-design-text-token="label-lg" class="text-label-lg">1. Sınıf</span>
+        </button>
+        <button role="tab" aria-selected="false" data-filter="bilsem" class="mob-kids-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label">
+          <span data-design-text-token="label-lg" class="text-label-lg">BİLSEM</span>
+        </button>
+        <button role="tab" aria-selected="false" data-filter="animation" class="mob-kids-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label">
+          <span data-design-text-token="label-lg" class="text-label-lg">Çizgi Film</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Mobile Kids Content -->
+    <main class="px-page-margin-mobile pt-gutter-sm flex flex-col gap-gutter-md">
+      <!-- Direct In-App YouTube Player Card -->
+      <section aria-label="Uygulama içi YouTube oynatıcı" class="relative rounded-md overflow-hidden bg-surface-container-low border border-primary min-h-[210px] flex items-end">
+        <img id="mob-yt-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDQVE21XCeO193s_sKDd4JozS_8yWA4vBU1cs9luBAPGkh6KZYsWsxOGbLYwStfgCr62yoW4uOFi773zh85h-7tcJUiJR_c4-Npqxsq2G8LBWlKgxU-nZWIfspo1HN50gfnbBbcboPu9LyYJCJPjLkdUBF4R_L0k9Kaqm4tFg19z0VjZGOmFoRkBgSf9qKQUU0VFcFdJBbjS5l7NklNpA6kLNkxpc_LuVUbAQW-R4TxUgQ7_VXZ4pH7ZcMT93Oe" alt="BİLSEM 1. Sınıf Hazırlık Videosu" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-surface/35"></div>
+
+        <div class="relative z-10 p-gutter-md flex flex-col gap-gutter-xs w-full">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-sm bg-live text-on-live font-label">
+              <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smart_display</span>
+              <span data-design-text-token="label-sm" class="text-label-sm">YOUTUBE · DİREKT</span>
+            </span>
+            <span id="mob-yt-badge" data-design-text-token="mono-sm" class="px-gutter-sm py-0.5 rounded-sm bg-surface-container-lowest font-mono text-mono-sm text-primary tabular-nums">BİLSEM 1. SINIF</span>
+          </div>
+
+          <h1 id="mob-yt-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+            BİLSEM 1. Sınıf Matris &amp; Örüntü
+          </h1>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="mob-yt-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Uygulama içi · 18 dk · Güvenli Mod</span>
+            <button type="button" class="shrink-0 inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Oynat</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. 2. 3. 4. Sınıf Dersleri -->
+      <section aria-label="1. 2. 3. 4. Sınıf Dersleri" class="rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">1.–4. Sınıf Dersleri</h2>
+          <div class="flex items-center gap-1">
+            <button type="button" data-grade="1" class="mob-grade-btn px-2 py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">1</button>
+            <button type="button" data-grade="2" class="mob-grade-btn px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm">2</button>
+            <button type="button" data-grade="3" class="mob-grade-btn px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm">3</button>
+            <button type="button" data-grade="4" class="mob-grade-btn px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm">4</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <button type="button" data-subj="turkce" class="mob-subj-card text-left rounded bg-surface-container-low border border-outline-variant p-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary block">TÜRKÇE</span>
+            <span class="mob-subj-title font-title text-title-md text-on-surface">1. Sınıf Okuma</span>
+          </button>
+          <button type="button" data-subj="mat" class="mob-subj-card text-left rounded bg-surface-container-low border border-outline-variant p-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary block">MATEMATİK</span>
+            <span class="mob-subj-title font-title text-title-md text-on-surface">1. Sınıf Toplama</span>
+          </button>
+          <button type="button" data-subj="fen" class="mob-subj-card text-left rounded bg-surface-container-low border border-outline-variant p-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary block">FEN BİLİMLERİ</span>
+            <span class="mob-subj-title font-title text-title-md text-on-surface">1. Sınıf Doğa</span>
+          </button>
+          <button type="button" data-subj="hayat" class="mob-subj-card text-left rounded bg-surface-container-low border border-outline-variant p-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary block">HAYAT BİLGİSİ</span>
+            <span class="mob-subj-title font-title text-title-md text-on-surface">1. Sınıf Okul</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Zeka Oyunu & Tekerleme / Mani / Bilmece -->
+      <section aria-label="Zeka Oyunu ve Bilmece" class="rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Zeka Oyunu &amp; Bilmece</h2>
+          <button type="button" id="mob-folk-next" class="px-gutter-sm py-0.5 rounded bg-surface-container-high border border-primary text-primary font-label text-label-sm">Sonraki</button>
+        </div>
+        <p id="mob-folk-text" class="font-body text-body-sm text-on-surface">Bilmece: Çarşıdan aldım bir tane, eve geldim bin tane. Nedir bu?</p>
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span id="mob-folk-ans" class="font-label text-label-sm text-primary">Cevap: Nar</span>
+          <div class="flex items-center gap-1">
+            <button type="button" data-folk="tekerleme" class="mob-folk-tab px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm">Tekerleme</button>
+            <button type="button" data-folk="mani" class="mob-folk-tab px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm">Mani</button>
+            <button type="button" data-folk="bilmece" class="mob-folk-tab px-2 py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">Bilmece</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kids & Education Grid -->
+      <section aria-label="Çocuk eğitim ve eğlence seçkisi" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Eğitim, BİLSEM ve Çizgi Film</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">6 Seçkin Video</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <button type="button" data-cat="preschool" data-title="Renkler ve Sayılar" data-badge="OKUL ÖNCESİ" data-meta="YouTube · 16 dk · 3-6 Yaş" data-img="../../images/kids_okul_oncesi.jpg" class="mob-kids-card text-left h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-24 bg-surface-container-high w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXmOcp_woM7L-kmXG6p-l0VeOVQ8WrmCyPaqLe3U8KcVn83I8zt_4Aj8O43rxOv5vQJTLPvUEDIlzQx7viXvT2guaUZ5nMFvEazb_d_17d0pleQ04g2BqaJDc1_mfbqfhaly2530X4zlt6l9IR4qicjyoJ9LUVatsrYmTi_Dpjm56l5YRLyL89UaqH1PNzsbD1rZST8B-MzWdAHRS7vxRo7QR94dCEegcqQEV4ImNIx6LpDOV_f-qkaJk" alt="Okul Öncesi Renkler ve Sayılar" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 left-1.5 px-gutter-xs py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">OKUL ÖNCESİ</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Renkler ve Sayılar</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">YouTube · 16 dk</p>
+            </div>
+          </button>
+
+          <button type="button" data-cat="primary" data-title="1. Sınıf Okuma Yazma" data-badge="İLKOKUL 1. SINIF" data-meta="YouTube · 22 dk · ELAKİN" data-img="../../images/kids_ilkokul_bilsem.jpg" class="mob-kids-card text-left h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-24 bg-surface-container-high w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQVE21XCeO193s_sKDd4JozS_8yWA4vBU1cs9luBAPGkh6KZYsWsxOGbLYwStfgCr62yoW4uOFi773zh85h-7tcJUiJR_c4-Npqxsq2G8LBWlKgxU-nZWIfspo1HN50gfnbBbcboPu9LyYJCJPjLkdUBF4R_L0k9Kaqm4tFg19z0VjZGOmFoRkBgSf9qKQUU0VFcFdJBbjS5l7NklNpA6kLNkxpc_LuVUbAQW-R4TxUgQ7_VXZ4pH7ZcMT93Oe" alt="1. Sınıf Okuma Yazma" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 left-1.5 px-gutter-xs py-0.5 rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">1. SINIF</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">1. Sınıf Okuma Yazma</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">YouTube · 22 dk</p>
+            </div>
+          </button>
+
+          <button type="button" data-cat="bilsem" data-title="BİLSEM 1. Sınıf Kampı" data-badge="BİLSEM 1. SINIF" data-meta="YouTube · 18 dk · Görsel Zeka" data-img="../../images/kids_ilkokul_bilsem.jpg" class="mob-kids-card text-left h-full rounded-md bg-surface-container border border-primary overflow-hidden flex flex-col">
+            <div class="relative h-24 bg-surface-container-high w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQVE21XCeO193s_sKDd4JozS_8yWA4vBU1cs9luBAPGkh6KZYsWsxOGbLYwStfgCr62yoW4uOFi773zh85h-7tcJUiJR_c4-Npqxsq2G8LBWlKgxU-nZWIfspo1HN50gfnbBbcboPu9LyYJCJPjLkdUBF4R_L0k9Kaqm4tFg19z0VjZGOmFoRkBgSf9qKQUU0VFcFdJBbjS5l7NklNpA6kLNkxpc_LuVUbAQW-R4TxUgQ7_VXZ4pH7ZcMT93Oe" alt="BİLSEM 1. Sınıf" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 left-1.5 px-gutter-xs py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">BİLSEM</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">BİLSEM 1. Sınıf Kampı</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">YouTube · 18 dk</p>
+            </div>
+          </button>
+
+          <button type="button" data-cat="animation" data-title="Ormanın Küçük Kaşifi" data-badge="ANİMASYON FİLM" data-meta="YouTube · 72 dk · Dublaj" data-img="../../images/kids_animasyon_cizgi.jpg" class="mob-kids-card text-left h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-24 bg-surface-container-high w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5dekm6fzh6t7Obh7rq_uNRqaX3QgumFpZIOd96imYypTcJVLTRrD0PEob3yBRK83rUrJfOoW7KeBjhFdrNMHLAutXKfI96OKqsjoU2xzq_nt2adE5FcN5JcS51Q8KZIfNJNzKaVULI8zQueY2AjHr_hf7vGUTrR7yb2y3t_HqW0YE30UhHIMX9HqfqgiZug4WsnvCU5OZCvS5u3Ns1iGy2X0DSQpqFwhPEsuceGOfVs8vfAEH5RZUuWZGVvlI" alt="Ormanın Küçük Kaşifi" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 left-1.5 px-gutter-xs py-0.5 rounded-sm bg-surface-container-lowest text-on-surface font-label text-label-sm">ANİMASYON</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ormanın Küçük Kaşifi</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">YouTube · 72 dk</p>
+            </div>
+          </button>
+
+          <button type="button" data-cat="primary" data-title="1. Sınıf Matematik" data-badge="İLKOKUL 1. SINIF" data-meta="YouTube · 19 dk · Toplama" data-img="../../images/edu_kodlama.jpg" class="mob-kids-card text-left h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-24 bg-surface-container-high w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAdf2w1QL6MAcPpfscDxpU8xxH62xKkOkXzWVLGxVZsjHmAGSsywPqDOc_ul0SOp2jUhfTHIwOdYT4j-BV5VC1m9wmbJLHd5ZBnMiV9DxIgu-efJPYRbNPb91mX70SbYdXUMvO_3xJJJZuryGzAyAFwiH9oh5uS_Mhp5OllowagI8V8Vpbyz3bNlDAd4zJIuxj4Rbw3_91BCF_VGQZOTsjyfB9Csq5Vh1EO3Z6_yGChASro7w_" alt="1. Sınıf Matematik" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 left-1.5 px-gutter-xs py-0.5 rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">İLKOKUL</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">1. Sınıf Matematik</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">YouTube · 19 dk</p>
+            </div>
+          </button>
+
+          <button type="button" data-cat="animation" data-title="Anadolu Masalları" data-badge="ÇİZGİ FİLM" data-meta="YouTube · 24 dk · Seçkin" data-img="../../images/kids_animasyon_cizgi.jpg" class="mob-kids-card text-left h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-24 bg-surface-container-high w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5dekm6fzh6t7Obh7rq_uNRqaX3QgumFpZIOd96imYypTcJVLTRrD0PEob3yBRK83rUrJfOoW7KeBjhFdrNMHLAutXKfI96OKqsjoU2xzq_nt2adE5FcN5JcS51Q8KZIfNJNzKaVULI8zQueY2AjHr_hf7vGUTrR7yb2y3t_HqW0YE30UhHIMX9HqfqgiZug4WsnvCU5OZCvS5u3Ns1iGy2X0DSQpqFwhPEsuceGOfVs8vfAEH5RZUuWZGVvlI" alt="Anadolu Masalları" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 left-1.5 px-gutter-xs py-0.5 rounded-sm bg-surface-container-lowest text-on-surface font-label text-label-sm">ÇİZGİ FİLM</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Anadolu Masalları</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">YouTube · 24 dk</p>
+            </div>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Mobile Bottom Navigation (Shell Parity) -->
+    <nav aria-label="Alt gezinme" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 items-center">
+      <a href="#home" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ana Sayfa</span>
+      </a>
+      <a href="#tv" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">live_tv</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Canlı</span>
+      </a>
+      <a href="#kids" class="flex flex-col items-center gap-0.5 text-primary py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">child_care</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Çocuk</span>
+      </a>
+      <a href="#edu" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Eğitim</span>
+      </a>
+      <a href="#settings" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ayarlar</span>
+      </a>
+    </nav>
+  </div>
+
+  <script data-stitch-original-script="327944f7772f138b===../../images/kids_ilkokul_bilsem.jpg">
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.mob-kids-tab'));
+      const cards = Array.from(document.querySelectorAll('.mob-kids-card'));
+      const ytTitle = document.getElementById('mob-yt-title');
+      const ytBadge = document.getElementById('mob-yt-badge');
+      const ytMeta = document.getElementById('mob-yt-meta');
+      const ytImg = document.getElementById('mob-yt-img');
+
+      cards.forEach((c) => {
+        c.addEventListener('click', () => {
+          ytTitle.textContent = c.getAttribute('data-title');
+          ytBadge.textContent = c.getAttribute('data-badge');
+          ytMeta.textContent = c.getAttribute('data-meta');
+          ytImg.src = c.getAttribute('data-img');
+        });
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('bg-surface-container-high', !active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+          cards.forEach((c) => {
+            if (filter === 'all' || c.getAttribute('data-cat') === filter) {
+              c.removeAttribute('hidden');
+            } else {
+              c.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const mobGrades = {
+        1: { turkce: '1. Sınıf Okuma', mat: '1. Sınıf Toplama', fen: '1. Sınıf Doğa', hayat: '1. Sınıf Okul' },
+        2: { turkce: '2. Sınıf Anlama', mat: '2. Sınıf Çarpma', fen: '2. Sınıf Madde', hayat: '2. Sınıf Sağlık' },
+        3: { turkce: '3. Sınıf Hikaye', mat: '3. Sınıf Bölme', fen: '3. Sınıf Dünya', hayat: '3. Sınıf Kroki' },
+        4: { turkce: '4. Sınıf Deyimler', mat: '4. Sınıf Kesirler', fen: '4. Sınıf Uzay', hayat: '4. Sınıf Kültür' }
+      };
+      let mobGrade = '1';
+      document.querySelectorAll('.mob-grade-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mobGrade = btn.getAttribute('data-grade') || '1';
+          document.querySelectorAll('.mob-grade-btn').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('bg-primary', on);
+            b.classList.toggle('text-on-primary', on);
+            b.classList.toggle('bg-surface-container-high', !on);
+            b.classList.toggle('text-on-surface-variant', !on);
+          });
+          document.querySelectorAll('.mob-subj-card').forEach((card) => {
+            const s = card.getAttribute('data-subj');
+            if (mobGrades[mobGrade][s]) card.querySelector('.mob-subj-title').textContent = mobGrades[mobGrade][s];
+          });
+        });
+      });
+      document.querySelectorAll('.mob-subj-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          ytTitle.textContent = card.querySelector('.mob-subj-title').textContent;
+          ytBadge.textContent = mobGrade + '. SINIF · DERS';
+          ytMeta.textContent = 'Uygulama içi · YouTube Ders';
+          ytImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDQVE21XCeO193s_sKDd4JozS_8yWA4vBU1cs9luBAPGkh6KZYsWsxOGbLYwStfgCr62yoW4uOFi773zh85h-7tcJUiJR_c4-Npqxsq2G8LBWlKgxU-nZWIfspo1HN50gfnbBbcboPu9LyYJCJPjLkdUBF4R_L0k9Kaqm4tFg19z0VjZGOmFoRkBgSf9qKQUU0VFcFdJBbjS5l7NklNpA6kLNkxpc_LuVUbAQW-R4TxUgQ7_VXZ4pH7ZcMT93Oe';
+        });
+      });
+
+      const mobFolks = {
+        tekerleme: [
+          ['Şu köşe yaz köşesi, şu köşe kış köşesi, ortada su şişesi.', 'Hızlıca 3 kez oku!'],
+          ['Dal sarkar kartal kalkar, kartal kalkar dal sarkar.', 'Nefesini tutmadan söyle!']
+        ],
+        mani: [
+          ['Bahçelerde börülce, oynar gelin görümce; bir bilmecem var sana, bil bakalım görünce.', 'Anadolu Manisi'],
+          ['Gökte yıldız ellidir, ellisi de bellidir; güzel okuyan çocuk, gözlerinden bellidir.', 'Okul Manisi']
+        ],
+        bilmece: [
+          ['Bilmece: Çarşıdan aldım bir tane, eve geldim bin tane. Nedir bu?', 'Cevap: Nar'],
+          ['Bilmece: Ben giderim o gider, üstümde gölge eder. Nedir bu?', 'Cevap: Şemsiye']
+        ]
+      };
+      let mFolkCat = 'bilmece';
+      let mFolkIdx = 0;
+      const mFolkText = document.getElementById('mob-folk-text');
+      const mFolkAns = document.getElementById('mob-folk-ans');
+      function renderMobFolk() {
+        const item = mobFolks[mFolkCat][mFolkIdx % mobFolks[mFolkCat].length];
+        if (mFolkText) mFolkText.textContent = item[0];
+        if (mFolkAns) mFolkAns.textContent = item[1];
+      }
+      document.querySelectorAll('.mob-folk-tab').forEach((t) => {
+        t.addEventListener('click', () => {
+          mFolkCat = t.getAttribute('data-folk') || 'bilmece';
+          mFolkIdx = 0;
+          document.querySelectorAll('.mob-folk-tab').forEach((b) => {
+            const on = b === t;
+            b.classList.toggle('bg-primary', on);
+            b.classList.toggle('text-on-primary', on);
+            b.classList.toggle('bg-surface-container-high', !on);
+            b.classList.toggle('text-on-surface-variant', !on);
+          });
+          renderMobFolk();
+        });
+      });
+      const mFolkNext = document.getElementById('mob-folk-next');
+      if (mFolkNext) {
+        mFolkNext.addEventListener('click', () => {
+          mFolkIdx += 1;
+          renderMobFolk();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

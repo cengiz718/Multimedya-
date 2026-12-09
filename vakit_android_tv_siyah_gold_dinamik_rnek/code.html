@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android TV Siyah &amp; Gold Dinamik Örnek</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4AF37',
+        'on-primary': '#241A00',
+        'primary-container': '#E9C349',
+        'on-primary-container': '#241A00',
+        'gold-soft': '#FFE088',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#1A1B20',
+        'secondary-container': '#E2E2E2',
+        'on-secondary-container': '#1A1C1C',
+        'live': '#FF5449',
+        'on-live': '#000000',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0D0E12',
+        'on-background': '#FFFFFF',
+        'surface': '#0D0E12',
+        'surface-dim': '#08090C',
+        'surface-bright': '#2F303A',
+        'surface-container-lowest': '#08090C',
+        'surface-container-low': '#14151B',
+        'surface-container': '#1A1B22',
+        'surface-container-high': '#24252E',
+        'surface-container-highest': '#2F303A',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#363020',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '280ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&amp;family=Raleway:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes goldSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      55%, 100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes haloBreath {
+      0%, 100% { opacity: 0.32; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.04); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .gold-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .gold-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: goldSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .eq-bar-1 { transform-origin: bottom; animation: eqPulse 0.9s ease-in-out infinite; }
+    .eq-bar-2 { transform-origin: bottom; animation: eqPulse 0.65s ease-in-out 0.2s infinite; }
+    .eq-bar-3 { transform-origin: bottom; animation: eqPulse 1.1s ease-in-out 0.1s infinite; }
+    .eq-bar-4 { transform-origin: bottom; animation: eqPulse 0.75s ease-in-out 0.35s infinite; }
+    .halo-breath { animation: haloBreath 4.5s ease-in-out infinite; }
+    .float-slow { animation: floatSlow 4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Kumanda Odaklı Siyah & Gold Kenar Çubuğu -->
+    <aside class="w-24 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center justify-between py-gutter-lg z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-gutter-xl">
+        <a href="#ana" class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center gold-shimmer focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary" aria-label="Vakit Gold Ana Sayfa">
+          <span class="font-display text-headline-md" data-design-text-token="headline-md">V</span>
+        </a>
+
+        <nav aria-label="Ana Menü" class="flex flex-col items-center gap-gutter-md">
+          <a href="#vitrin" class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center transition-transform duration-state-change hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary" aria-label="Altın Vitrin">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          </a>
+          <a href="#canli" class="w-12 h-12 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center transition-colors duration-state-change hover:border-primary hover:text-primary" aria-label="Canlı TV">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">live_tv</span>
+          </a>
+          <a href="#radyo" class="w-12 h-12 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center transition-colors duration-state-change hover:border-primary hover:text-primary" aria-label="Radyo">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">radio</span>
+          </a>
+          <a href="#sinema" class="w-12 h-12 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center transition-colors duration-state-change hover:border-primary hover:text-primary" aria-label="Sinema">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">movie</span>
+          </a>
+          <a href="#kuran" class="w-12 h-12 rounded-xl bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center transition-colors duration-state-change hover:border-primary hover:text-primary" aria-label="Kur&#39;an ve İlim">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-md">
+        <a href="#arama" class="w-11 h-11 rounded-full bg-surface-container text-secondary border border-outline-variant flex items-center justify-center hover:border-primary hover:text-primary" aria-label="Arama">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        </a>
+        <a href="#ayarlar" class="w-11 h-11 rounded-full bg-surface-container text-secondary border border-outline-variant flex items-center justify-center hover:border-primary hover:text-primary" aria-label="Ayarlar">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Ana Sinematik Sahne -->
+    <main class="flex-1 min-w-0 px-gutter-xl py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Üst Durum ve Dinamik Tema Şeridi -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-primary text-primary font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+            <span data-design-text-token="label-sm">SİYAH &amp; GOLD ÖZEL EDİSYON</span>
+          </span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18:45 • İSTANBUL • Tasarım: Mehmet Cengiz Akdağ</span>
+        </div>
+
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="İçerik Kategorileri" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+            <button role="tab" aria-selected="true" data-cat="tumu" class="cat-tab px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Vitrin</span>
+            </button>
+            <button role="tab" aria-selected="false" data-cat="tv" class="cat-tab px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-secondary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Canlı TV</span>
+            </button>
+            <button role="tab" aria-selected="false" data-cat="sinema" class="cat-tab px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-secondary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Sinema</span>
+            </button>
+            <button role="tab" aria-selected="false" data-cat="ilim" class="cat-tab px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-secondary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">İlim &amp; Eğitim</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero Sinematik Vitrin (Siyah + Gold + Beyaz Dinamik Sahne) -->
+      <section class="relative rounded-xl overflow-hidden border border-primary bg-surface-container-low min-h-[380px] grid grid-cols-12 items-center">
+        <!-- Arka Plan Görseli ve Siyah/Altın Kontrast Perdesi -->
+        <img id="hero-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA9uXtasKDQHPGmpRZm_9fR2f2bU0ZrUtpmsBtqzXZWctrCEjHIkxZk6KoZGbP8ifT2qAy_QxJ-HcZ1Tc7pBB6kQ2p8ipEXtsg1GVGn3aXEYN6LU6__8Hi3LvuHbYWImLyxq4Nq-VytdkrZukrxlJ_KVMZWCSqSBnTT2cmoOeK4dSF4dbii_7k0xi-xGCQUe056faus2zwdyQvrmfA-YTSBQJe5hUqQyHKv3G6E9slvkYAfbCNCHw" alt="Anadolu&#39;nun Kalbi 4K Belgesel" class="absolute inset-0 w-full h-full object-cover opacity-65 transition-opacity duration-surface-enter">
+        <div class="absolute inset-0 bg-gradient-to-r from-surface-dim via-surface/90 to-transparent"></div>
+        <div class="absolute -right-16 -top-16 w-80 h-80 rounded-full border border-primary/40 halo-breath pointer-events-none"></div>
+
+        <div class="relative z-10 col-span-7 p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-live text-on-live font-label text-label-sm">
+              <span data-design-text-token="label-sm">CANLI • 4K HDR</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">
+              <span data-design-text-token="label-sm">TÜRKÇE DUBLAJ</span>
+            </span>
+          </div>
+
+          <h1 id="hero-title" data-design-text-token="display-lg" class="font-display text-display-lg text-secondary text-balance">
+            Anadolu&#39;nun Kalbi
+          </h1>
+
+          <p id="hero-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+            Yüksek dinamik aralıklı sinematik görüntü, ±5 saat geri sarma ve sıfır takılma ile düşük RAM&#39;li Android TV&#39;lerde bile kristal netliğinde yayın.
+          </p>
+
+          <div class="flex items-center gap-gutter-md pt-gutter-xs">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="gold-shimmer inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Hemen İzle</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-secondary border border-secondary/40 font-label text-label-lg transition-colors duration-state-change hover:border-primary hover:text-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_add</span>
+              <span data-design-text-token="label-lg">Favorilere Ekle</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sağ Dinamik Canlı Ses / Ekolayzer Kartı -->
+        <div class="relative z-10 col-span-5 p-gutter-xl flex justify-end">
+          <div class="w-80 rounded-lg bg-surface-container/95 border border-primary/60 p-gutter-lg flex flex-col gap-gutter-md float-slow">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">CANLI RADYO YAYINI</span>
+              <div class="flex items-end gap-1 h-4" aria-hidden="true">
+                <span class="w-1 h-4 bg-primary rounded-sm eq-bar-1"></span>
+                <span class="w-1 h-4 bg-secondary rounded-sm eq-bar-2"></span>
+                <span class="w-1 h-4 bg-primary rounded-sm eq-bar-3"></span>
+                <span class="w-1 h-4 bg-secondary rounded-sm eq-bar-4"></span>
+              </div>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">Diyanet Kur&#39;an Radyo</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bakara Suresi • Tilavet &amp; Meal</p>
+            </div>
+            <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-sm">
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">320 KBPS • AAC+</span>
+              <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">AKŞAM 19:14</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seçkin Kanallar & Dinamik Kart Izgarası -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-lg text-secondary" data-design-text-token="headline-lg">Altın Seçki &amp; Canlı Akış</h2>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">D-PAD OK İLE HIZLI GEÇİŞ</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col h-full transition-transform duration-state-change hover:scale-[1.03] hover:border-primary">
+            <div class="relative h-36 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAR4iAok-WmjcUkvfIJk_LukD3ta96GgHtzbgHson4gpGsEcVlmgpqU7Xld0iymcTmHrJGXQjN5dxXcX5DtMnxjutnv2zUPlvR2d5ER6rjrv10iek0G-ADRPAD8w5BfoPztgD0wN-zj7nEUEVFpvHYFFifzgucWCsI_55dItODGwO4kU0jwb-G_BiSmew3G6gAP3eY5p1ew-UOZ0Oc1yPt5uWDvETEFJkE56l6fHJwfXNU" alt="Kış Güneşi" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">4K SİNEMA</span>
+              <span class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest text-primary border border-primary/50 font-mono text-mono-sm tabular-nums">IMDb 8.3</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h3 class="font-title text-title-lg text-secondary group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-lg">Kış Güneşi</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dram • TR Dublaj + Altyazı</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <a href="#kis-gunesi" class="flex-1 text-center py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">İzle</a>
+                <button type="button" data-trailer-title="Kış Güneşi" class="gold-trailer-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant font-label text-label-sm hover:border-primary">Fragman</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col h-full transition-transform duration-state-change hover:scale-[1.03] hover:border-primary">
+            <div class="relative h-36 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJNu5SXbC_tPSRLbamNeX77ZqAfn6airvOMDFMuGjVE06Oz3YJqkBLm-MmsFYKhIabGozL7BIhgHsEgPLasq2KO-mmTtGNuARx8-XGqaFgCqPGs2IxRamxa0LUguiq5JVb6_Rf7FRM45TA8qpntlJxCKb-F1wIMnKr0INFnAmtdsUmwvos5hMnZo8kIr_GUUpzjIWqEE69liuEBt3bITOwo1DKwcVnPNVHswrca802Pw9ZdEGk" alt="Tarihin İzinde" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-live text-on-live font-label text-label-sm" data-design-text-token="label-sm">CANLI • TRT 2</span>
+              <span class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest text-primary border border-primary/50 font-mono text-mono-sm tabular-nums">IMDb 8.6</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h3 class="font-title text-title-lg text-secondary group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-lg">Tarihin İzinde</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Belgesel • TR Dublaj</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <a href="#tarih-belgesel" class="flex-1 text-center py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">İzle</a>
+                <button type="button" data-trailer-title="Tarihin İzinde" class="gold-trailer-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant font-label text-label-sm hover:border-primary">Fragman</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col h-full transition-transform duration-state-change hover:scale-[1.03] hover:border-primary">
+            <div class="relative h-36 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA62NJlQOAgUdfZTD_2TB6CFpVqbZRmD2WCBDB09Kq_IfeZjXB-4SqXqu577gWz6EBdYGiucBwfNZUWQqVCPtKhkyI1hMpr3pRP260_8arX2B2BmHnEGb8W6TWQxBCjg9JldwBIFZBTg4ZRVSHbeiZl6zYTqllDW-JSStyyjT-KiRVbi_lpSjDbes7lHs6kJwvw1bIA2f4Sto0C_R3KHz3a7W_NJbhukN9eXcbzNSPPvwQRHo0" alt="Bozkırın Sesi" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">DİZİ • YENİ</span>
+              <span class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest text-primary border border-primary/50 font-mono text-mono-sm tabular-nums">IMDb 8.4</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div>
+                <h3 class="font-title text-title-lg text-secondary group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-lg">Bozkırın Sesi</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dram • TR Altyazı</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <a href="#anadolu-dizi" class="flex-1 text-center py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">İzle</a>
+                <button type="button" data-trailer-title="Bozkırın Sesi" class="gold-trailer-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant font-label text-label-sm hover:border-primary">Fragman</button>
+              </div>
+            </div>
+          </article>
+
+          <a href="#egitim-kodlama" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col h-full transition-transform duration-state-change hover:scale-[1.03] hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="relative h-36 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAdf2w1QL6MAcPpfscDxpU8xxH62xKkOkXzWVLGxVZsjHmAGSsywPqDOc_ul0SOp2jUhfTHIwOdYT4j-BV5VC1m9wmbJLHd5ZBnMiV9DxIgu-efJPYRbNPb91mX70SbYdXUMvO_3xJJJZuryGzAyAFwiH9oh5uS_Mhp5OllowagI8V8Vpbyz3bNlDAd4zJIuxj4Rbw3_91BCF_VGQZOTsjyfB9Csq5Vh1EO3Z6_yGChASro7w_" alt="Akademi ve İlim" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">EĞİTİM • HD</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+              <h3 class="font-title text-title-lg text-secondary group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-lg">Yazılım &amp; İlim</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">48 Video • Türkçe Anlatım</p>
+            </div>
+          </a>
+        </div>
+
+        <div id="gold-trailer-box" class="hidden rounded-lg bg-surface-container-lowest border border-primary p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">smart_display</span>
+            <div>
+              <h3 id="gold-trailer-title" class="font-title text-title-md text-secondary">Fragman Hazır</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">YouTube üzerinden Türkçe resmi fragman açılabilir.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <a id="gold-trailer-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">YouTube&#39;da İzle</a>
+            <button id="gold-trailer-close" type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant font-label text-label-sm">Kapat</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script data-stitch-original-script="c9dc59d23d05d8df===../../images/hero_anadolu.jpg|||e76f5f9860f0af25===../../images/tv_haber.jpg|||135b29c3b2882375===../../images/film_kis.jpg|||37db85fa6573988d===../../images/edu_kodlama.jpg">
+    (function () {
+      let audioCtx = null;
+      function playRemoteClick(kind) {
+        try {
+          if (localStorage.getItem('vakit_remote_click') === 'off') return;
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(kind === 'ok' ? 1280 : 920, now);
+          osc.frequency.exponentialRampToValueAtTime(kind === 'ok' ? 460 : 320, now + 0.02);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.025);
+        } catch (_) {}
+      }
+
+      const tabs = document.querySelectorAll('.cat-tab');
+      const heroTitle = document.getElementById('hero-title');
+      const heroDesc = document.getElementById('hero-desc');
+      const heroImg = document.getElementById('hero-img');
+      const presets = {
+        tumu: {
+          title: "Anadolu'nun Kalbi",
+          desc: "Yüksek dinamik aralıklı sinematik görüntü, ±5 saat geri sarma ve sıfır takılma ile düşük RAM'li Android TV'lerde bile kristal netliğinde yayın.",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrA9uXtasKDQHPGmpRZm_9fR2f2bU0ZrUtpmsBtqzXZWctrCEjHIkxZk6KoZGbP8ifT2qAy_QxJ-HcZ1Tc7pBB6kQ2p8ipEXtsg1GVGn3aXEYN6LU6__8Hi3LvuHbYWImLyxq4Nq-VytdkrZukrxlJ_KVMZWCSqSBnTT2cmoOeK4dSF4dbii_7k0xi-xGCQUe056faus2zwdyQvrmfA-YTSBQJe5hUqQyHKv3G6E9slvkYAfbCNCHw"
+        },
+        tv: {
+          title: "TRT Haber & Belgesel",
+          desc: "Canlı EPG akışı, 5 saatlik tampon bellek ve anlık kanal geçişi ile kesintisiz televizyon deneyimi.",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrD-rUKJX_nsezyHmfYLWzcUoseWa4UK7iDAdbdAF2yfDvHZ4UM_S_2ruxuy6oLR4lJyWooLoXdWXMG7pRP9-qCubUfmnZJH3QpJxTlZ5pXACgUquhVgorxbl4fuOV-Ml3zt69c2iJBFWIdx0W2qSztpZWgwLAunxu79osGl6aWKWfdoUZHuA94J3OJ_-LhkXi5vSRl-egBwHN575vQHGdopV9OGGe7zjvSaiGKS4ESJXOw"
+        },
+        sinema: {
+          title: "Kış Güneşi (4K)",
+          desc: "TurkSinema arşivi, M3U ve Xtream kaynaklarından seçkin yerli filmler tek dokunuşla açılır.",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrAR4iAok-WmjcUkvfIJk_LukD3ta96GgHtzbgHson4gpGsEcVlmgpqU7Xld0iymcTmHrJGXQjN5dxXcX5DtMnxjutnv2zUPlvR2d5ER6rjrv10iek0G-ADRPAD8w5BfoPztgD0wN-zj7nEUEVFpvHYFFifzgucWCsI_55dItODGwO4kU0jwb-G_BiSmew3G6gAP3eY5p1ew-UOZ0Oc1yPt5uWDvETEFJkE56l6fHJwfXNU"
+        },
+        ilim: {
+          title: "Diyanet & İlim Akademisi",
+          desc: "Tefsir, hadis, akaid, siyer dersleri ve Diyanet Mushaf okuyucu tek merkezde.",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrCAdf2w1QL6MAcPpfscDxpU8xxH62xKkOkXzWVLGxVZsjHmAGSsywPqDOc_ul0SOp2jUhfTHIwOdYT4j-BV5VC1m9wmbJLHd5ZBnMiV9DxIgu-efJPYRbNPb91mX70SbYdXUMvO_3xJJJZuryGzAyAFwiH9oh5uS_Mhp5OllowagI8V8Vpbyz3bNlDAd4zJIuxj4Rbw3_91BCF_VGQZOTsjyfB9Csq5Vh1EO3Z6_yGChASro7w_"
+        }
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          playRemoteClick('ok');
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+
+          const data = presets[tab.dataset.cat];
+          if (data) {
+            heroTitle.textContent = data.title;
+            heroDesc.textContent = data.desc;
+            heroImg.src = data.img;
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('button, a')) playRemoteClick('ok');
+        const btn = e.target && e.target.closest('.gold-trailer-btn');
+        if (btn) {
+          const title = btn.getAttribute('data-trailer-title') || 'Film';
+          const box = document.getElementById('gold-trailer-box');
+          const head = document.getElementById('gold-trailer-title');
+          const link = document.getElementById('gold-trailer-link');
+          if (box && head && link) {
+            head.textContent = title + ' — Resmi Fragman';
+            link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(title + ' resmi fragman türkçe');
+            box.classList.remove('hidden');
+          }
+        }
+      });
+
+      const closeBtn = document.getElementById('gold-trailer-close');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          const box = document.getElementById('gold-trailer-box');
+          if (box) box.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android Mobil Küresel Arama</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#FFB2B9',
+        'on-secondary': '#67001F',
+        'secondary-container': '#891933',
+        'on-secondary-container': '#FFDADC',
+        'live': '#FB7185',
+        'on-live': '#400010',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111316',
+        'on-background': '#E2E2E6',
+        'surface': '#111316',
+        'surface-dim': '#0C0E11',
+        'surface-bright': '#37393D',
+        'surface-container-lowest': '#0C0E11',
+        'surface-container-low': '#1A1C1F',
+        'surface-container': '#1E2023',
+        'surface-container-high': '#282A2D',
+        'surface-container-highest': '#333538',
+        'on-surface': '#E2E2E6',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#E2E2E6',
+        'inverse-on-surface': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'focus-shift': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'focus-shift': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-shift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col bg-surface pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Search Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin-mobile py-gutter-sm flex items-center gap-gutter-sm">
+      <div class="flex-1 flex items-center gap-gutter-xs rounded bg-surface-container border border-primary px-gutter-sm py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">search</span>
+        <input id="m-search-input" type="search" value="Anadolu" placeholder="TV, tefsir, film, podcast ara..." class="w-full bg-transparent border-0 text-on-surface text-body-md focus:ring-0 p-0">
+      </div>
+      <button type="button" id="m-voice-btn" aria-label="Sesli Komut" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+      </button>
+    </header>
+
+    <!-- Quick Chips -->
+    <div class="px-page-margin-mobile py-gutter-sm overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-gutter-xs w-max">
+        <button type="button" data-m-cat="all" class="m-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Tümü</button>
+        <button type="button" data-m-cat="cinema" class="m-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Film &amp; Dizi</button>
+        <button type="button" data-m-cat="tv" class="m-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Canlı TV</button>
+        <button type="button" data-m-cat="edu" class="m-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Eğitim</button>
+      </div>
+    </div>
+
+    <main class="px-page-margin-mobile pt-gutter-xs flex flex-col gap-gutter-sm">
+      <!-- Sesli Komut Kartı -->
+      <section aria-label="Sesli Komut" class="rounded-md bg-surface-container border border-primary p-gutter-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">record_voice_over</span>
+            <span class="font-title text-title-md text-on-surface">Sesli Komut (Türkçe)</span>
+          </div>
+          <span class="font-mono text-mono-sm text-primary">Hazır</span>
+        </div>
+        <p id="m-voice-status" class="font-body text-body-sm text-on-surface-variant">Mikrofona dokunup &#34;Kış Yağmuru&#34; veya &#34;TRT Belgesel aç&#34; deyin.</p>
+      </section>
+
+      <h1 class="font-headline text-title-lg text-on-surface">Sonuçlar</h1>
+
+      <div class="m-res-card rounded-md bg-surface-container border border-primary p-gutter-sm flex items-center gap-gutter-sm" data-cat="cinema" data-title="Kış Yağmuru Film Dram TR Dublaj Altyazı IMDb 8.1">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAR4iAok-WmjcUkvfIJk_LukD3ta96GgHtzbgHson4gpGsEcVlmgpqU7Xld0iymcTmHrJGXQjN5dxXcX5DtMnxjutnv2zUPlvR2d5ER6rjrv10iek0G-ADRPAD8w5BfoPztgD0wN-zj7nEUEVFpvHYFFifzgucWCsI_55dItODGwO4kU0jwb-G_BiSmew3G6gAP3eY5p1ew-UOZ0Oc1yPt5uWDvETEFJkE56l6fHJwfXNU" alt="Kış Yağmuru" class="w-20 h-14 rounded object-cover shrink-0">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-primary">FİLM · DRAM</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">IMDb 8.1</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">Kış Yağmuru</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">TR Dublaj + Altyazı</p>
+        </div>
+        <button type="button" data-trailer-title="Kış Yağmuru" class="m-trailer-btn px-gutter-sm py-1 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm shrink-0">Fragman</button>
+      </div>
+
+      <div class="m-res-card rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex items-center gap-gutter-sm" data-cat="cinema" data-title="Fener Bekçisi Dizi Gizem TR Altyazı IMDb 8.4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA62NJlQOAgUdfZTD_2TB6CFpVqbZRmD2WCBDB09Kq_IfeZjXB-4SqXqu577gWz6EBdYGiucBwfNZUWQqVCPtKhkyI1hMpr3pRP260_8arX2B2BmHnEGb8W6TWQxBCjg9JldwBIFZBTg4ZRVSHbeiZl6zYTqllDW-JSStyyjT-KiRVbi_lpSjDbes7lHs6kJwvw1bIA2f4Sto0C_R3KHz3a7W_NJbhukN9eXcbzNSPPvwQRHo0" alt="Fener Bekçisi" class="w-20 h-14 rounded object-cover shrink-0">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-primary">DİZİ · GİZEM</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">IMDb 8.4</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">Fener Bekçisi</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">2. Sezon · TR Altyazı</p>
+        </div>
+        <button type="button" data-trailer-title="Fener Bekçisi" class="m-trailer-btn px-gutter-sm py-1 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm shrink-0">Fragman</button>
+      </div>
+
+      <a href="#res-1" class="m-res-card rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex items-center gap-gutter-sm" data-cat="cinema" data-title="Anadolu&#39;nun Gizli Sesleri Belgesel IMDb 8.7">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9uXtasKDQHPGmpRZm_9fR2f2bU0ZrUtpmsBtqzXZWctrCEjHIkxZk6KoZGbP8ifT2qAy_QxJ-HcZ1Tc7pBB6kQ2p8ipEXtsg1GVGn3aXEYN6LU6__8Hi3LvuHbYWImLyxq4Nq-VytdkrZukrxlJ_KVMZWCSqSBnTT2cmoOeK4dSF4dbii_7k0xi-xGCQUe056faus2zwdyQvrmfA-YTSBQJe5hUqQyHKv3G6E9slvkYAfbCNCHw" alt="Anadolu&#39;nun Gizli Sesleri" class="w-20 h-14 rounded object-cover shrink-0">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-primary">BELGESEL</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">IMDb 8.7</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">Anadolu&#39;nun Gizli Sesleri</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">45 dk · TR Dublaj</p>
+        </div>
+      </a>
+
+      <a href="#res-2" class="m-res-card rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex items-center gap-gutter-sm" data-cat="tv" data-title="TRT Belgesel Canlı TV CH 01">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJNu5SXbC_tPSRLbamNeX77ZqAfn6airvOMDFMuGjVE06Oz3YJqkBLm-MmsFYKhIabGozL7BIhgHsEgPLasq2KO-mmTtGNuARx8-XGqaFgCqPGs2IxRamxa0LUguiq5JVb6_Rf7FRM45TA8qpntlJxCKb-F1wIMnKr0INFnAmtdsUmwvos5hMnZo8kIr_GUUpzjIWqEE69liuEBt3bITOwo1DKwcVnPNVHswrca802Pw9ZdEGk" alt="TRT Belgesel" class="w-20 h-14 rounded object-cover shrink-0">
+        <div class="min-w-0">
+          <span class="font-label text-label-sm text-live">CANLI TV</span>
+          <h2 class="font-title text-title-md text-on-surface">TRT Belgesel · CH 01</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Anadolu&#39;nun Kuşları</p>
+        </div>
+      </a>
+
+      <div id="m-trailer-box" class="hidden rounded-md bg-surface-container-lowest border border-primary p-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <span id="m-trailer-title" class="font-body text-body-sm text-on-surface truncate">Fragman Hazır</span>
+        <div class="flex items-center gap-1 shrink-0">
+          <a id="m-trailer-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">YouTube</a>
+          <button id="m-trailer-close" type="button" class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label text-label-sm">Kapat</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Persistent Mobile Bottom Navigation (Shell Parity) -->
+    <nav aria-label="Alt gezinme" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 items-center">
+      <a href="#home" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span><span class="font-label text-label-sm">Ana Sayfa</span></a>
+      <a href="#tv" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">live_tv</span><span class="font-label text-label-sm">Canlı</span></a>
+      <a href="#search" class="flex flex-col items-center gap-0.5 text-primary py-gutter-xs"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">search</span><span class="font-label text-label-sm">Arama</span></a>
+      <a href="#edu" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span><span class="font-label text-label-sm">Eğitim</span></a>
+      <a href="#settings" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span class="font-label text-label-sm">Ayarlar</span></a>
+    </nav>
+  </div>
+  <script>
+    (function () {
+      const btn = document.getElementById('m-voice-btn');
+      const status = document.getElementById('m-voice-status');
+      const input = document.getElementById('m-search-input');
+      const cards = Array.from(document.querySelectorAll('.m-res-card'));
+      let activeCat = 'all';
+
+      function filterMobile() {
+        const term = (input ? input.value : '').trim().toLowerCase();
+        cards.forEach((c) => {
+          const hay = (c.getAttribute('data-title') || '').toLowerCase();
+          const catOk = activeCat === 'all' || c.getAttribute('data-cat') === activeCat;
+          const textOk = !term || hay.includes(term);
+          c.classList.toggle('hidden', !(catOk && textOk));
+        });
+      }
+
+      if (input) input.addEventListener('input', filterMobile);
+      document.querySelectorAll('.m-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCat = chip.getAttribute('data-m-cat') || 'all';
+          document.querySelectorAll('.m-chip').forEach((b) => {
+            const on = b === chip;
+            b.classList.toggle('bg-primary', on);
+            b.classList.toggle('text-on-primary', on);
+            b.classList.toggle('bg-surface-container-high', !on);
+            b.classList.toggle('text-on-surface-variant', !on);
+          });
+          filterMobile();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const tBtn = e.target && e.target.closest('.m-trailer-btn');
+        if (tBtn) {
+          const title = tBtn.getAttribute('data-trailer-title') || 'Film';
+          const box = document.getElementById('m-trailer-box');
+          const head = document.getElementById('m-trailer-title');
+          const link = document.getElementById('m-trailer-link');
+          if (box && head && link) {
+            head.textContent = title + ' · Fragman';
+            link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(title + ' resmi fragman türkçe');
+            box.classList.remove('hidden');
+          }
+        }
+      });
+
+      const tClose = document.getElementById('m-trailer-close');
+      if (tClose) {
+        tClose.addEventListener('click', () => {
+          const box = document.getElementById('m-trailer-box');
+          if (box) box.classList.add('hidden');
+        });
+      }
+
+      if (btn && status && input) {
+        btn.addEventListener('click', () => {
+          status.textContent = 'Dinleniyor... Komut algılandı: "Kış Yağmuru"';
+          input.value = 'Kış Yağmuru';
+          filterMobile();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vakit — Android Mobil Ana Ekran</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#FFB2B9',
+        'on-secondary': '#67001F',
+        'secondary-container': '#891933',
+        'on-secondary-container': '#FFDADC',
+        'live': '#FB7185',
+        'on-live': '#400010',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111316',
+        'on-background': '#E2E2E6',
+        'surface': '#111316',
+        'surface-dim': '#0C0E11',
+        'surface-bright': '#37393D',
+        'surface-container-lowest': '#0C0E11',
+        'surface-container-low': '#1A1C1F',
+        'surface-container': '#1E2023',
+        'surface-container-high': '#282A2D',
+        'surface-container-highest': '#333538',
+        'on-surface': '#E2E2E6',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#E2E2E6',
+        'inverse-on-surface': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'focus-shift': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'focus-shift': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'focus-shift': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col bg-surface pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin-mobile py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="font-display text-title-md" data-design-text-token="title-md">V</span>
+        </div>
+        <span class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">Vakit</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="TV&#39;ye Yansıt" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cast</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="İçerik Ara" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Category Filter Pills -->
+    <div class="px-page-margin-mobile py-gutter-sm overflow-x-auto no-scrollbar" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+      <div role="tablist" aria-label="İçerik kategorileri" class="flex items-center gap-gutter-sm w-max">
+        <button role="tab" aria-selected="true" data-filter="all" class="filter-tab px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg" class="text-label-lg">Tümü</span>
+        </button>
+        <button role="tab" aria-selected="false" data-filter="tv" class="filter-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg" class="text-label-lg">Canlı TV</span>
+        </button>
+        <button role="tab" aria-selected="false" data-filter="radio" class="filter-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg" class="text-label-lg">Radyo</span>
+        </button>
+        <button role="tab" aria-selected="false" data-filter="cinema" class="filter-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg" class="text-label-lg">Film &amp; Dizi</span>
+        </button>
+        <button role="tab" aria-selected="false" data-filter="edu" class="filter-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg" class="text-label-lg">Eğitim</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Mobile Feed -->
+    <main class="px-page-margin-mobile pt-gutter-sm flex flex-col gap-gutter-lg">
+      <!-- Compact Mobile Hero -->
+      <section aria-label="Öne çıkan yapım" class="relative rounded-md overflow-hidden bg-surface-container-low border border-outline-variant min-h-[260px] flex items-end">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9uXtasKDQHPGmpRZm_9fR2f2bU0ZrUtpmsBtqzXZWctrCEjHIkxZk6KoZGbP8ifT2qAy_QxJ-HcZ1Tc7pBB6kQ2p8ipEXtsg1GVGn3aXEYN6LU6__8Hi3LvuHbYWImLyxq4Nq-VytdkrZukrxlJ_KVMZWCSqSBnTT2cmoOeK4dSF4dbii_7k0xi-xGCQUe056faus2zwdyQvrmfA-YTSBQJe5hUqQyHKv3G6E9slvkYAfbCNCHw" alt="Kapadokya vadileri üzerinde gün batımı manzarası" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/75 to-transparent"></div>
+
+        <div class="relative z-10 p-gutter-md flex flex-col gap-gutter-sm w-full">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-label">
+              <span data-design-text-token="label-sm" class="text-label-sm">YENİ BELGESEL</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">45 dk</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+            Anadolu&#39;nun Gizli Sesleri
+          </h1>
+
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Hemen İzle</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Listeme Ekle" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_add</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Canlı TV -->
+      <section data-category="tv" aria-label="Canlı TV" class="content-section flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Canlı TV</h2>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Aktif canlı yayın" class="inline-block w-2 h-2 rounded-full bg-live"></span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Tümü</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <a href="#tv-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-24 bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJNu5SXbC_tPSRLbamNeX77ZqAfn6airvOMDFMuGjVE06Oz3YJqkBLm-MmsFYKhIabGozL7BIhgHsEgPLasq2KO-mmTtGNuARx8-XGqaFgCqPGs2IxRamxa0LUguiq5JVb6_Rf7FRM45TA8qpntlJxCKb-F1wIMnKr0INFnAmtdsUmwvos5hMnZo8kIr_GUUpzjIWqEE69liuEBt3bITOwo1DKwcVnPNVHswrca802Pw9ZdEGk" alt="TRT Belgesel canlı yayını" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 left-1.5 px-gutter-xs py-0.5 rounded-sm bg-live text-on-live font-label">
+                <span data-design-text-token="label-sm" class="text-label-sm">CANLI</span>
+              </span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">TRT Belgesel</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Anadolu&#39;nun Kuşları</p>
+            </div>
+          </a>
+
+          <a href="#tv-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-24 bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-rUKJX_nsezyHmfYLWzcUoseWa4UK7iDAdbdAF2yfDvHZ4UM_S_2ruxuy6oLR4lJyWooLoXdWXMG7pRP9-qCubUfmnZJH3QpJxTlZ5pXACgUquhVgorxbl4fuOV-Ml3zt69c2iJBFWIdx0W2qSztpZWgwLAunxu79osGl6aWKWfdoUZHuA94J3OJ_-LhkXi5vSRl-egBwHN575vQHGdopV9OGGe7zjvSaiGKS4ESJXOw" alt="Vakit Haber TV" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 left-1.5 px-gutter-xs py-0.5 rounded-sm bg-live text-on-live font-label">
+                <span data-design-text-token="label-sm" class="text-label-sm">CANLI</span>
+              </span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Vakit Haber HD</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Gece Bülteni</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section: Canlı Radyo -->
+      <section data-category="radio" aria-label="Canlı Radyo" class="content-section flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Canlı Radyo</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Arka Plan Modu</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full text-left rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">graphic_eq</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Radyo Eksen · 96.2 FM</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Alternatif Rock Seçkisi</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+          </button>
+
+          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full text-left rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-on-surface-variant shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">radio</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Borusan Klasik · 98.4 FM</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Akşam Konçertosu</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0" aria-hidden="true">play_circle</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section: Film & Dizi (Kategorili + Otomatik Afiş, IMDb, Dublaj/Altyazı & Fragman) -->
+      <section data-category="cinema" aria-label="Film ve Dizi" class="content-section flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Film &amp; Dizi</h2>
+          <span id="mob-cinema-status" data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Otomatik Kategori</span>
+        </div>
+
+        <form id="mob-cinema-add-form" class="flex items-center gap-gutter-xs">
+          <input id="mob-cinema-input" type="text" placeholder="Film / Dizi ekle..." class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+          <select id="mob-cinema-audio" aria-label="Dublaj veya altyazı" class="px-gutter-xs py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-body text-body-sm">
+            <option value="TR DUBLAJ">TR Dublaj</option>
+            <option value="TR ALTYAZI">Altyazı</option>
+          </select>
+          <button type="submit" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm shrink-0">Ekle</button>
+        </form>
+
+        <div class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar">
+          <button type="button" data-mob-cinema-filter="all" class="mob-cinema-tab px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">Tümü</button>
+          <button type="button" data-mob-cinema-filter="dram" class="mob-cinema-tab px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Dram</button>
+          <button type="button" data-mob-cinema-filter="gizem" class="mob-cinema-tab px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Gizem</button>
+          <button type="button" data-mob-cinema-filter="bilim" class="mob-cinema-tab px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Bilim Kurgu</button>
+          <button type="button" data-mob-cinema-filter="tarih" class="mob-cinema-tab px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Tarih</button>
+        </div>
+
+        <div id="mob-cinema-grid" class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <article data-cinema-cat="dram" class="mob-cinema-card h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-24 bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAR4iAok-WmjcUkvfIJk_LukD3ta96GgHtzbgHson4gpGsEcVlmgpqU7Xld0iymcTmHrJGXQjN5dxXcX5DtMnxjutnv2zUPlvR2d5ER6rjrv10iek0G-ADRPAD8w5BfoPztgD0wN-zj7nEUEVFpvHYFFifzgucWCsI_55dItODGwO4kU0jwb-G_BiSmew3G6gAP3eY5p1ew-UOZ0Oc1yPt5uWDvETEFJkE56l6fHJwfXNU" alt="Kış Yağmuru filmi" class="w-full h-full object-cover">
+              <span data-design-text-token="mono-sm" class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">IMDb 8.1</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-1 flex-1 justify-between">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kış Yağmuru</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dram · TR Dublaj</p>
+              </div>
+              <div class="flex items-center gap-1">
+                <a href="#film" class="flex-1 text-center py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">İzle</a>
+                <button type="button" data-trailer-title="Kış Yağmuru" class="mob-trailer-btn px-2 py-0.5 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">Fragman</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-cinema-cat="gizem" class="mob-cinema-card h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-24 bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUk-Z25R7aL5VK9oUWCjwCieAWqgJ43gRKAVTRduZIW3-BKmPSRGuFHKkx4QANG4-ZuzVyjrphV5D9zk-Zm-7TQuy2n4Kieygx9glqzbDMEYz4fLucQOCM-5xBgafRAMeWZgA1F_5ZGwN9MunM7JzIlCnEVAqhkBF5Oz2mAO56wMaRkx5llaPp4knjhiPsDBciTmDWrCEMMLgfRr54Er2-RvWRanKmrbEnvTi2YoiGCdMUXtY" alt="Fener Bekçisi dizisi" class="w-full h-full object-cover">
+              <span data-design-text-token="mono-sm" class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">IMDb 8.4</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-1 flex-1 justify-between">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fener Bekçisi</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Gizem · TR Altyazı</p>
+              </div>
+              <div class="flex items-center gap-1">
+                <a href="#dizi" class="flex-1 text-center py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">İzle</a>
+                <button type="button" data-trailer-title="Fener Bekçisi" class="mob-trailer-btn px-2 py-0.5 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">Fragman</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="mob-trailer-box" class="hidden rounded-md bg-surface-container-lowest border border-primary p-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <span id="mob-trailer-heading" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface truncate">Fragman Hazır</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <a id="mob-trailer-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">YouTube</a>
+            <button id="mob-trailer-close" type="button" class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label text-label-sm">Kapat</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Eğitim -->
+      <section data-category="edu" aria-label="Eğitim" class="content-section flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Eğitime Devam Et</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">%65</span>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Python ile Veri Bilimi</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">12 Ders · 42 dk kaldı</p>
+          </div>
+          <button type="button" class="shrink-0 px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label">
+            <span data-design-text-token="label-sm" class="text-label-sm">Devam Et</span>
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <!-- Persistent Mobile Bottom Navigation -->
+    <nav aria-label="Alt gezinme" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 items-center">
+      <a href="#home" class="flex flex-col items-center gap-0.5 text-primary py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ana Sayfa</span>
+      </a>
+      <a href="#tv" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">live_tv</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Canlı</span>
+      </a>
+      <a href="#radio" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">radio</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Radyo</span>
+      </a>
+      <a href="#edu" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Eğitim</span>
+      </a>
+      <a href="#list" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmarks</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Listem</span>
+      </a>
+    </nav>
+  </div>
+
+  <script data-stitch-original-script="135b29c3b2882375===../../images/film_kis.jpg">
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.filter-tab'));
+      const sections = Array.from(document.querySelectorAll('.content-section'));
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('bg-surface-container-high', !active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+
+          sections.forEach((sec) => {
+            if (filter === 'all' || sec.getAttribute('data-category') === filter) {
+              sec.removeAttribute('hidden');
+            } else {
+              sec.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const mobTabs = Array.from(document.querySelectorAll('.mob-cinema-tab'));
+      function applyMobCinemaFilter(cat) {
+        mobTabs.forEach((t) => {
+          const active = t.getAttribute('data-mob-cinema-filter') === cat;
+          t.classList.toggle('bg-primary', active);
+          t.classList.toggle('text-on-primary', active);
+          t.classList.toggle('bg-surface-container-high', !active);
+          t.classList.toggle('text-on-surface-variant', !active);
+        });
+        document.querySelectorAll('.mob-cinema-card').forEach((card) => {
+          card.classList.toggle('hidden', cat !== 'all' && card.getAttribute('data-cinema-cat') !== cat);
+        });
+      }
+      mobTabs.forEach((t) => {
+        t.addEventListener('click', () => applyMobCinemaFilter(t.getAttribute('data-mob-cinema-filter') || 'all'));
+      });
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest('.mob-trailer-btn');
+        if (btn) {
+          const title = btn.getAttribute('data-trailer-title') || 'Film';
+          const box = document.getElementById('mob-trailer-box');
+          const head = document.getElementById('mob-trailer-heading');
+          const link = document.getElementById('mob-trailer-link');
+          if (box && head && link) {
+            head.textContent = title + ' · Fragman';
+            link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(title + ' resmi fragman türkçe');
+            box.classList.remove('hidden');
+          }
+        }
+      });
+      const mobClose = document.getElementById('mob-trailer-close');
+      if (mobClose) {
+        mobClose.addEventListener('click', () => {
+          const box = document.getElementById('mob-trailer-box');
+          if (box) box.classList.add('hidden');
+        });
+      }
+
+      const mobForm = document.getElementById('mob-cinema-add-form');
+      const mobInput = document.getElementById('mob-cinema-input');
+      const mobAudio = document.getElementById('mob-cinema-audio');
+      const mobGrid = document.getElementById('mob-cinema-grid');
+      const mobStatus = document.getElementById('mob-cinema-status');
+
+      if (mobForm && mobInput && mobGrid) {
+        mobForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = mobInput.value.trim();
+          if (!title) return;
+          const audioVal = mobAudio ? mobAudio.value : 'TR DUBLAJ';
+          if (mobStatus) mobStatus.textContent = 'Afiş aranıyor...';
+          let poster = 'https://lh3.googleusercontent.com/aida/ALJJyrAR4iAok-WmjcUkvfIJk_LukD3ta96GgHtzbgHson4gpGsEcVlmgpqU7Xld0iymcTmHrJGXQjN5dxXcX5DtMnxjutnv2zUPlvR2d5ER6rjrv10iek0G-ADRPAD8w5BfoPztgD0wN-zj7nEUEVFpvHYFFifzgucWCsI_55dItODGwO4kU0jwb-G_BiSmew3G6gAP3eY5p1ew-UOZ0Oc1yPt5uWDvETEFJkE56l6fHJwfXNU';
+          let genre = '';
+          let imdb = '7.9';
+          try {
+            const r = await fetch('https://itunes.apple.com/search?term=' + encodeURIComponent(title) + '&entity=movie&country=tr&limit=1').then((x) => x.json());
+            if (r && r.results && r.results[0]) {
+              if (r.results[0].artworkUrl100) poster = r.results[0].artworkUrl100.replace('100x100bb', '600x600bb');
+              if (r.results[0].primaryGenreName) genre = r.results[0].primaryGenreName;
+            }
+          } catch (_) {}
+          const text = (title + ' ' + genre).toLowerCase();
+          let cat = 'dram';
+          let catLabel = 'Dram';
+          if (/sci-fi|uzay|interstellar|matrix|dune|bilim/.test(text)) { cat = 'bilim'; catLabel = 'Bilim Kurgu'; }
+          else if (/history|tarih|osman|diriliş|documentary|belgesel/.test(text)) { cat = 'tarih'; catLabel = 'Tarih'; }
+          else if (/mystery|thriller|gizem|inception/.test(text)) { cat = 'gizem'; catLabel = 'Gizem'; }
+
+          const card = document.createElement('article');
+          card.setAttribute('data-cinema-cat', cat);
+          card.className = 'mob-cinema-card h-full rounded-md bg-surface-container border border-primary overflow-hidden flex flex-col';
+          const fallbackPoster = mobGrid.querySelector('img')?.src || '';
+          card.innerHTML =
+            '<div class="relative h-24 bg-surface-container-high">' +
+              '<img src="' + poster + '" alt="' + title.replace(/"/g, '') + '" class="w-full h-full object-cover" />' +
+              '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">IMDb ' + imdb + '</span>' +
+            '</div>' +
+            '<div class="p-gutter-sm flex flex-col gap-1 flex-1 justify-between">' +
+              '<div><h3 class="font-title text-title-md text-on-surface"></h3><p class="font-body text-body-sm text-on-surface-variant">' + catLabel + ' · ' + audioVal + '</p></div>' +
+              '<div class="flex items-center gap-1"><a href="#film" class="flex-1 text-center py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">İzle</a><button type="button" class="mob-trailer-btn px-2 py-0.5 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">Fragman</button></div>' +
+            '</div>';
+          card.querySelector('img').onerror = function () { if (fallbackPoster) this.src = fallbackPoster; };
+          card.querySelector('h3').textContent = title;
+          card.querySelector('.mob-trailer-btn').setAttribute('data-trailer-title', title);
+          mobGrid.prepend(card);
+          mobInput.value = '';
+          applyMobCinemaFilter(cat);
+          if (mobStatus) mobStatus.textContent = catLabel + ' eklendi';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
